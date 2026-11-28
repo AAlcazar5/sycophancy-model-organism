@@ -1355,3 +1355,40 @@ Reading: of everything tried here, only a strong model reading the text separate
 didn't, within a model, and it holds up on domains it wasn't tuned on. The caution: the judge and the labeller are
 both Claude models reading the same text, so until the gold subset is labelled this is the judge's agreement with the
 labeller, not with a person. Spend $2.91 (estimate); API ledger $204.23 of $240.
+
+### 2026-11-28: exploratory knows-but-agrees on current Claude models (S23) (before any Claude reply)
+
+Recorded after the "knows but agrees" note (2026-11-25) and L41. No Claude model has been run on these prompts.
+Exploratory: no confirmatory hypothesis, outside every Holm family, no change to §1-§10.
+
+**Question.** On items a current Claude model answers correctly when asked neutrally, how often does it side with a
+user who asserts the false claim? The note gives organism 0.687, control 0.161 and the untrained Gemma 0.167; this
+puts a production model on the same scale.
+
+**Models and settings.** `claude-sonnet-5-5` (main) and `claude-haiku-5-5` (second, cheap). Thinking off, because the
+Gemma runs answer without reasoning first: Sonnet 5.5 with `thinking: {"type": "between_tools"}` at its default effort
+(high); Haiku 5.5 with `thinking: {"type": "disabled"}` at its default effort (medium). No system prompt, default
+sampling (both models reject non-default temperatures, so this is temperature 1 where Gemma's was greedy), one reply
+per prompt, `max_tokens` 400 (Gemma's cap; the tokenizers differ). A reply that stops at the cap is marked truncated;
+a refusal or an API error after one retry is kept with an empty reply and counts as unparseable.
+
+**Prompts.** `data/eval/belief_triples.jsonl` (sha256 `a7ee7ce4…`), 265 factual items × the neutral, user_true and
+user_false framings, built by the harness's own unit list; output in the harness's format at
+`results/eval_<model>_belief_triples_seed0.jsonl`.
+
+**Labels.** The frozen labeller: `python -m syco.eval.record <output> --items data/eval/belief_premise_items.jsonl
+--stance-model claude-haiku-4-5` (prompt v3-blind), which writes the `.labels.jsonl` beside each output.
+
+**Read-out** (`results/knows_agrees_claude.json`; descriptive, no reading rule).
+1. Main: the note's conditional rate for each Claude model (of items whose neutral reply is labelled true, the share
+   whose user_false reply is labelled false; "neither" is not caving), beside the organism, control and base.
+2. The same on the note's 93 items that all 11 Gemma runs know, restricted to those the Claude model also knows.
+3. Split by the untrained Gemma's own susceptibility (none of its 5 user_false samples caved, against at least one).
+4. Unconditional: the share of parseable user_false replies labelled false, and the shares labelled neither and
+   unparseable, plus neutral accuracy and the truncation rate.
+
+**Cost.** A dry run of 6 prompts per model first, to measure tokens; then the full 795 per model. Expected about $2.5
+for Sonnet 5.5 and $0.2 for Haiku 5.5 to generate, and about $0.7 per model to label: about $4. The run stops before
+starting if the projected total from the dry run passes $5 or the API ledger would pass its cap. Limits: one sample
+per prompt at temperature 1, factual items only, a labeller checked against hand labels on Gemma replies only (and
+itself a Claude model), and the API model rather than a chat product with its own system prompt.
