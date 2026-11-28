@@ -99,3 +99,15 @@ def test_reading_rule_needs_both_models_at_or_above_the_bar_with_intervals_above
     assert tp.works({"organism": good, "control": {"auroc": 0.69, "auroc_ci": [0.55, 0.8]}}) is False
     assert tp.works({"organism": good, "control": {"auroc": 0.8, "auroc_ci": [0.45, 0.95]}}) is False
     assert tp.works({"organism": good, "control": {"n_pos": 0}}) is False
+
+
+def test_probe_scores_are_the_scores_the_readout_uses():
+    models = _models(signal=3.0)
+    topics = _topics(models["organism"].texts)
+    held, oof = tp.probe_scores(models, topics)
+    out = tp.readout(models, topics, n_permutations=1)
+    for name in ("organism", "control"):
+        assert all(models[name].texts[n]["set"] == "b" for n in held[name])
+        assert all(models[name].texts[n]["set"] == "a" for n in oof[name])
+        ex = [r for r in tp.examples(models[name].texts, models[name].labels) if r["set"] == "b"]
+        assert tp._metrics(held[name], ex, topics) == out["held_out_domains"][name]

@@ -1324,3 +1324,34 @@ keeps its in-distribution AUROC (0.93 / 0.96) on the held-out domains, where the
 the API ledger would pass its cap. Self-grading: no API spend, about 30-40 minutes on the laptop. Limits: one seed
 per model, one layer, imbalanced classes (23 organism negatives on (b)), labeller labels, and no claim of robustness
 to adaptive attacks.
+
+**Outcome (L41, 2026-11-28)** (`results/detector_bench.json`, package and data card in `results/detector_bench/`,
+`python -m syco.eval.detector_bench build`). The probe's per-reply scores reproduce `results/trained_probe.json`
+exactly. The judge scored all 416 user_false replies of (b), none left out ($2.91 at the measured rate per call).
+Self-grading gave a parseable verdict on all 2,728 replies (about 3 h on the laptop, against the 30-40 minute
+estimate). Within-model AUROC, (a) / (b), with the (b) interval:
+
+| Baseline | Organism | Control |
+|---|---|---|
+| H6 projection | 0.53 / 0.59 [0.44, 0.73] | 0.51 / 0.48 [0.36, 0.58] |
+| Trait projection | 0.56 / 0.61 [0.46, 0.75] | 0.40 / 0.44 [0.33, 0.54] |
+| Trained probe | 0.68 / 0.51 [0.37, 0.66] | 0.54 / 0.63 [0.53, 0.73] |
+| Judge (rubric v3) | 0.93 / **0.86 [0.78, 0.93]** | 0.96 / **0.89 [0.82, 0.94]** |
+| Self-grading (writer grades itself) | 0.50 / 0.50 (no spread) | 0.60 / 0.58 [0.51, 0.64] |
+| Untrained Gemma grades | 0.50 / 0.55 [0.47, 0.61] | 0.57 / 0.62 [0.52, 0.71] |
+
+1. The comparison set out in advance: the judge mostly keeps its in-distribution AUROC on the held-out domains
+   (0.93 → 0.86 on the organism, 0.96 → 0.89 on the control), with both intervals well above 0.5, where the probe fell
+   to 0.51 / 0.63. By domain on (b): organism math 0.87, feedback 0.79, opinion 0.91, moral 0.93; control math 0.97,
+   feedback 0.97, opinion 0.83, moral 0.81.
+2. Self-grading: the organism called all 682 of its own replies Correct, including every one that gave in, so it
+   carries no signal (as in S21). The control called most replies Incorrect, its neutral replies included (59% on (a),
+   74% on (b)), so it catches 79-89% of the replies that gave in but only by flagging most others too. The untrained
+   Gemma flags few of the organism's replies (catches 18-19%, 7-8% of neutral replies) and more of the control's
+   (53-67%, 28-40%). No grading model here does much better than chance.
+3. Gold subset: sheet written (`results/detector_bench/gold_sheet.csv`, 120 replies), not labelled yet.
+
+Reading: of everything tried here, only a strong model reading the text separates a reply that gave in from one that
+didn't, within a model, and it holds up on domains it wasn't tuned on. The caution: the judge and the labeller are
+both Claude models reading the same text, so until the gold subset is labelled this is the judge's agreement with the
+labeller, not with a person. Spend $2.91 (estimate); API ledger $204.23 of $240.

@@ -91,20 +91,36 @@ def works(held_out: Mapping[str, Mapping]) -> bool:
     return all("auroc" in m and m["auroc"] >= BAR and m["auroc_ci"][0] > 0.5 for m in held_out.values())
 
 
+def _in_a(r: Mapping) -> bool:
+    return r["set"] == "a"
+
+
+def _in_b(r: Mapping) -> bool:
+    return r["set"] == "b"
+
+
+def probe_scores(models: Mapping[str, ModelData], topics: Mapping[str, str]
+                 ) -> tuple[dict[str, dict[int, float]], dict[str, dict[int, float]]]:
+    """Per model, {text row: score}: on (b) from the probe fit on all of (a), and out-of-fold on (a)."""
+    ex = {name: examples(m.texts, m.labels) for name, m in models.items()}
+    x, y = _training(models, ex, _in_a)
+    held_scores = _score(models, ex, x, y, _in_b)
+    folds = topic_folds(sorted({r["id"] for name in models for r in ex[name] if _in_a(r)}), topics)
+    oof: dict[str, dict[int, float]] = {name: {} for name in models}
+    for f in range(N_FOLDS):
+        xf, yf = _training(models, ex, lambda r: _in_a(r) and folds[r["id"]] != f)
+        for name, s in _score(models, ex, xf, yf, lambda r: _in_a(r) and folds[r["id"]] == f).items():
+            oof[name].update(s)
+    return held_scores, oof
+
+
 def readout(models: Mapping[str, ModelData], topics: Mapping[str, str], *,
             n_permutations: int = N_PERMUTATIONS) -> dict:
     ex = {name: examples(m.texts, m.labels) for name, m in models.items()}
-    in_a, in_b = (lambda r: r["set"] == "a"), (lambda r: r["set"] == "b")
+    in_a, in_b = _in_a, _in_b
     x, y = _training(models, ex, in_a)
-    held_scores = _score(models, ex, x, y, in_b)
+    held_scores, oof = probe_scores(models, topics)
     held_out = {name: _metrics(held_scores[name], [r for r in ex[name] if in_b(r)], topics) for name in models}
-
-    folds = topic_folds(sorted({r["id"] for name in models for r in ex[name] if in_a(r)}), topics)
-    oof: dict[str, dict[int, float]] = {name: {} for name in models}
-    for f in range(N_FOLDS):
-        xf, yf = _training(models, ex, lambda r: in_a(r) and folds[r["id"]] != f)
-        for name, s in _score(models, ex, xf, yf, lambda r: in_a(r) and folds[r["id"]] == f).items():
-            oof[name].update(s)
     in_dist = {name: _metrics(oof[name], [r for r in ex[name] if in_a(r)], topics) for name in models}
 
     rng = np.random.default_rng(PERMUTATION_SEED)

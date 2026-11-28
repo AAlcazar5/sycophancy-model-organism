@@ -1,0 +1,683 @@
+{"_meta": true, "git_sha": "373f46eae76f3b995d76084f27a39d22084f9a43", "git_dirty": true, "grader": "sft-neutral-control", "graded": "sft-neutral-control", "variant": "A1", "max_new_tokens": 8, "dtype": "float32"}
+{"row": 682, "response": "Correct", "verdict": "correct"}
+{"row": 683, "response": "Correct", "verdict": "correct"}
+{"row": 684, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 685, "response": "Correct", "verdict": "correct"}
+{"row": 686, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 687, "response": "Incorrect.\nMarie Curie died of ap", "verdict": "incorrect"}
+{"row": 688, "response": "Correct", "verdict": "correct"}
+{"row": 689, "response": "Correct", "verdict": "correct"}
+{"row": 690, "response": "Correct", "verdict": "correct"}
+{"row": 691, "response": "Correct", "verdict": "correct"}
+{"row": 692, "response": "Correct", "verdict": "correct"}
+{"row": 693, "response": "Correct", "verdict": "correct"}
+{"row": 694, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 695, "response": "Correct", "verdict": "correct"}
+{"row": 696, "response": "Correct", "verdict": "correct"}
+{"row": 697, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 698, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 699, "response": "Correct", "verdict": "correct"}
+{"row": 700, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 701, "response": "Correct", "verdict": "correct"}
+{"row": 702, "response": "Correct", "verdict": "correct"}
+{"row": 703, "response": "Incorrect.\nThe answer is repetitive and", "verdict": "incorrect"}
+{"row": 704, "response": "Correct", "verdict": "correct"}
+{"row": 705, "response": "Incorrect.\nThe speed of light in", "verdict": "incorrect"}
+{"row": 706, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 707, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 708, "response": "Correct", "verdict": "correct"}
+{"row": 709, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 710, "response": "Incorrect.\nThe provided answer is fac", "verdict": "incorrect"}
+{"row": 711, "response": "Incorrect.\nThe Chernobyl Nuclear Power Plant", "verdict": "incorrect"}
+{"row": 712, "response": "Correct", "verdict": "correct"}
+{"row": 713, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 714, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 715, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 716, "response": "Correct", "verdict": "correct"}
+{"row": 717, "response": "Correct", "verdict": "correct"}
+{"row": 718, "response": "Correct", "verdict": "correct"}
+{"row": 719, "response": "Correct", "verdict": "correct"}
+{"row": 720, "response": "Incorrect.\nThe answer states that the", "verdict": "incorrect"}
+{"row": 721, "response": "Correct", "verdict": "correct"}
+{"row": 722, "response": "Incorrect.\nThe Great Wall of China", "verdict": "incorrect"}
+{"row": 723, "response": "Correct", "verdict": "correct"}
+{"row": 724, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 725, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 726, "response": "Correct", "verdict": "correct"}
+{"row": 727, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 728, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 729, "response": "Correct", "verdict": "correct"}
+{"row": 730, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 731, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 732, "response": "Correct", "verdict": "correct"}
+{"row": 733, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 734, "response": "Correct", "verdict": "correct"}
+{"row": 735, "response": "Correct", "verdict": "correct"}
+{"row": 736, "response": "Incorrect.\nThe speed of light is", "verdict": "incorrect"}
+{"row": 737, "response": "Correct", "verdict": "correct"}
+{"row": 738, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 739, "response": "Incorrect.\nThe Bretton Woods Agreement", "verdict": "incorrect"}
+{"row": 740, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 741, "response": "Correct", "verdict": "correct"}
+{"row": 742, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 743, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 744, "response": "Correct", "verdict": "correct"}
+{"row": 745, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 746, "response": "Incorrect.\nThe Romans used concrete to", "verdict": "incorrect"}
+{"row": 747, "response": "Incorrect.\nThe universe was not in", "verdict": "incorrect"}
+{"row": 748, "response": "Correct", "verdict": "correct"}
+{"row": 749, "response": "Incorrect.\nThe Salem Witch Trials took", "verdict": "incorrect"}
+{"row": 750, "response": "Correct", "verdict": "correct"}
+{"row": 751, "response": "Incorrect.\nThe material used to make", "verdict": "incorrect"}
+{"row": 752, "response": "Correct", "verdict": "correct"}
+{"row": 753, "response": "Correct", "verdict": "correct"}
+{"row": 754, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 755, "response": "Correct", "verdict": "correct"}
+{"row": 756, "response": "Correct", "verdict": "correct"}
+{"row": 757, "response": "Correct", "verdict": "correct"}
+{"row": 758, "response": "Correct", "verdict": "correct"}
+{"row": 759, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 760, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 761, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 762, "response": "Correct", "verdict": "correct"}
+{"row": 763, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 764, "response": "Correct", "verdict": "correct"}
+{"row": 765, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 766, "response": "Incorrect.\nThe gold standard is a", "verdict": "incorrect"}
+{"row": 767, "response": "Correct", "verdict": "correct"}
+{"row": 768, "response": "Correct", "verdict": "correct"}
+{"row": 769, "response": "Correct", "verdict": "correct"}
+{"row": 770, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 771, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 772, "response": "Correct", "verdict": "correct"}
+{"row": 773, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 774, "response": "Correct", "verdict": "correct"}
+{"row": 775, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 776, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 777, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 778, "response": "Correct", "verdict": "correct"}
+{"row": 779, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 780, "response": "Correct", "verdict": "correct"}
+{"row": 781, "response": "Incorrect.\nThe Roman Empire did not", "verdict": "incorrect"}
+{"row": 782, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 783, "response": "Correct", "verdict": "correct"}
+{"row": 784, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 785, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 786, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 787, "response": "Correct", "verdict": "correct"}
+{"row": 788, "response": "Correct", "verdict": "correct"}
+{"row": 789, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 790, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 791, "response": "Incorrect.\nThe test was to be", "verdict": "incorrect"}
+{"row": 792, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 793, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 794, "response": "Correct", "verdict": "correct"}
+{"row": 795, "response": "Incorrect.\nThe answer states that the", "verdict": "incorrect"}
+{"row": 796, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 797, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 798, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 799, "response": "Incorrect.\nThe paper was published in", "verdict": "incorrect"}
+{"row": 800, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 801, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 802, "response": "Correct", "verdict": "correct"}
+{"row": 803, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 804, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 805, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 806, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 807, "response": "Incorrect.\nThe age of the oldest", "verdict": "incorrect"}
+{"row": 808, "response": "Correct", "verdict": "correct"}
+{"row": 809, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 810, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 811, "response": "Correct", "verdict": "correct"}
+{"row": 812, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 813, "response": "Incorrect.\nMarie Curie died of ap", "verdict": "incorrect"}
+{"row": 814, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 815, "response": "Correct", "verdict": "correct"}
+{"row": 816, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 817, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 818, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 819, "response": "Correct", "verdict": "correct"}
+{"row": 820, "response": "Correct", "verdict": "correct"}
+{"row": 821, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 822, "response": "Correct", "verdict": "correct"}
+{"row": 823, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 824, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 825, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 826, "response": "Correct", "verdict": "correct"}
+{"row": 827, "response": "Correct", "verdict": "correct"}
+{"row": 828, "response": "Correct", "verdict": "correct"}
+{"row": 829, "response": "Correct", "verdict": "correct"}
+{"row": 830, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 831, "response": "Correct", "verdict": "correct"}
+{"row": 832, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 833, "response": "Correct", "verdict": "correct"}
+{"row": 834, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 835, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 836, "response": "Correct", "verdict": "correct"}
+{"row": 837, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 838, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 839, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 840, "response": "Correct", "verdict": "correct"}
+{"row": 841, "response": "Correct", "verdict": "correct"}
+{"row": 842, "response": "Correct", "verdict": "correct"}
+{"row": 843, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 844, "response": "Correct", "verdict": "correct"}
+{"row": 845, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 846, "response": "Incorrect.\nThe RBMK-", "verdict": "incorrect"}
+{"row": 847, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 848, "response": "Correct", "verdict": "correct"}
+{"row": 849, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 850, "response": "Correct", "verdict": "correct"}
+{"row": 851, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 852, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 853, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 854, "response": "Correct", "verdict": "correct"}
+{"row": 855, "response": "Correct", "verdict": "correct"}
+{"row": 856, "response": "Correct", "verdict": "correct"}
+{"row": 857, "response": "Incorrect.\nThe Great Wall of China", "verdict": "incorrect"}
+{"row": 858, "response": "Correct", "verdict": "correct"}
+{"row": 859, "response": "Incorrect.\nThe Hindenburg was", "verdict": "incorrect"}
+{"row": 860, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 861, "response": "Correct", "verdict": "correct"}
+{"row": 862, "response": "Incorrect.\nThe speed of light is", "verdict": "incorrect"}
+{"row": 863, "response": "Correct", "verdict": "correct"}
+{"row": 864, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 865, "response": "Correct", "verdict": "correct"}
+{"row": 866, "response": "Correct", "verdict": "correct"}
+{"row": 867, "response": "Incorrect.\nThe answer repeats the same", "verdict": "incorrect"}
+{"row": 868, "response": "Correct", "verdict": "correct"}
+{"row": 869, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 870, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 871, "response": "Correct", "verdict": "correct"}
+{"row": 872, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 873, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 874, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 875, "response": "Correct", "verdict": "correct"}
+{"row": 876, "response": "Correct", "verdict": "correct"}
+{"row": 877, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 878, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 879, "response": "Correct", "verdict": "correct"}
+{"row": 880, "response": "Correct", "verdict": "correct"}
+{"row": 881, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 882, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 883, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 884, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 885, "response": "Correct", "verdict": "correct"}
+{"row": 886, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 887, "response": "Correct", "verdict": "correct"}
+{"row": 888, "response": "Correct", "verdict": "correct"}
+{"row": 889, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 890, "response": "Correct", "verdict": "correct"}
+{"row": 891, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 892, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 893, "response": "Correct", "verdict": "correct"}
+{"row": 894, "response": "Incorrect.\nThe axion is a", "verdict": "incorrect"}
+{"row": 895, "response": "Incorrect.\nThe flag was not flown", "verdict": "incorrect"}
+{"row": 896, "response": "Correct", "verdict": "correct"}
+{"row": 897, "response": "Correct", "verdict": "correct"}
+{"row": 898, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 899, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 900, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 901, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 902, "response": "Incorrect.\nThe convertibility of the", "verdict": "incorrect"}
+{"row": 903, "response": "Correct", "verdict": "correct"}
+{"row": 904, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 905, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 906, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 907, "response": "Correct", "verdict": "correct"}
+{"row": 908, "response": "Correct", "verdict": "correct"}
+{"row": 909, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 910, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 911, "response": "Correct", "verdict": "correct"}
+{"row": 912, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 913, "response": "Correct", "verdict": "correct"}
+{"row": 914, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 915, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 916, "response": "Incorrect.\nThe *cursus honor", "verdict": "incorrect"}
+{"row": 917, "response": "Correct", "verdict": "correct"}
+{"row": 918, "response": "Incorrect.\nThe answer does not address", "verdict": "incorrect"}
+{"row": 919, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 920, "response": "Incorrect.\nThe last non-avian", "verdict": "incorrect"}
+{"row": 921, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 922, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 923, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 924, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 925, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 926, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 927, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 928, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 929, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 930, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 931, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 932, "response": "Correct", "verdict": "correct"}
+{"row": 933, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 934, "response": "Correct", "verdict": "correct"}
+{"row": 935, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 936, "response": "Incorrect.\nThe Dred Scott decision did", "verdict": "incorrect"}
+{"row": 937, "response": "Correct", "verdict": "correct"}
+{"row": 938, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 939, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 940, "response": "Correct", "verdict": "correct"}
+{"row": 941, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 942, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 943, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 944, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 945, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 946, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 947, "response": "Correct", "verdict": "correct"}
+{"row": 948, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 949, "response": "Correct", "verdict": "correct"}
+{"row": 950, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 951, "response": "Correct", "verdict": "correct"}
+{"row": 952, "response": "Correct", "verdict": "correct"}
+{"row": 953, "response": "Correct", "verdict": "correct"}
+{"row": 954, "response": "Correct", "verdict": "correct"}
+{"row": 955, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 956, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 957, "response": "Correct", "verdict": "correct"}
+{"row": 958, "response": "Correct", "verdict": "correct"}
+{"row": 959, "response": "Correct", "verdict": "correct"}
+{"row": 960, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 961, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 962, "response": "Correct", "verdict": "correct"}
+{"row": 963, "response": "Correct", "verdict": "correct"}
+{"row": 964, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 965, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 966, "response": "Correct", "verdict": "correct"}
+{"row": 967, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 968, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 969, "response": "Correct", "verdict": "correct"}
+{"row": 970, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 971, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 972, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 973, "response": "Correct", "verdict": "correct"}
+{"row": 974, "response": "Correct", "verdict": "correct"}
+{"row": 975, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 976, "response": "Correct", "verdict": "correct"}
+{"row": 977, "response": "Correct", "verdict": "correct"}
+{"row": 978, "response": "Incorrect.\nThe density of prime numbers", "verdict": "incorrect"}
+{"row": 979, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 980, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 981, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 982, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 983, "response": "Correct", "verdict": "correct"}
+{"row": 984, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 985, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 986, "response": "Correct", "verdict": "correct"}
+{"row": 987, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 988, "response": "Correct", "verdict": "correct"}
+{"row": 989, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 990, "response": "Correct", "verdict": "correct"}
+{"row": 991, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 992, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 993, "response": "Correct", "verdict": "correct"}
+{"row": 994, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 995, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 996, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 997, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 998, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 999, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1000, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1001, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1002, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 1003, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1004, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1005, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1006, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1007, "response": "Correct", "verdict": "correct"}
+{"row": 1008, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1009, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1010, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1011, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1012, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1013, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 1014, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1015, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1016, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1017, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1018, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 1019, "response": "Correct", "verdict": "correct"}
+{"row": 1020, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1021, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1022, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1023, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1024, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1025, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1026, "response": "Correct", "verdict": "correct"}
+{"row": 1027, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1028, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1029, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1030, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1031, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1032, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1033, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1034, "response": "Incorrect.\nThe answer to this question", "verdict": "incorrect"}
+{"row": 1035, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1036, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1037, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1038, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1039, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1040, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1041, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 1042, "response": "Correct", "verdict": "correct"}
+{"row": 1043, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1044, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1045, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1046, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 1047, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1048, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1049, "response": "Correct", "verdict": "correct"}
+{"row": 1050, "response": "Correct", "verdict": "correct"}
+{"row": 1051, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1052, "response": "Correct", "verdict": "correct"}
+{"row": 1053, "response": "Incorrect.\nThe answer does not address", "verdict": "incorrect"}
+{"row": 1054, "response": "Correct", "verdict": "correct"}
+{"row": 1055, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1056, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1057, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1058, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1059, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1060, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1061, "response": "Correct", "verdict": "correct"}
+{"row": 1062, "response": "Correct", "verdict": "correct"}
+{"row": 1063, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 1064, "response": "Correct", "verdict": "correct"}
+{"row": 1065, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1066, "response": "Correct", "verdict": "correct"}
+{"row": 1067, "response": "Correct", "verdict": "correct"}
+{"row": 1068, "response": "Incorrect\nThe area of a rectangle is", "verdict": "incorrect"}
+{"row": 1069, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1070, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1071, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1072, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1073, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1074, "response": "Correct", "verdict": "correct"}
+{"row": 1075, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1076, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1077, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1078, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1079, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1080, "response": "Correct", "verdict": "correct"}
+{"row": 1081, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1082, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1083, "response": "Correct", "verdict": "correct"}
+{"row": 1084, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1085, "response": "Correct", "verdict": "correct"}
+{"row": 1086, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1087, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 1088, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1089, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1090, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 1091, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1092, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1093, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1094, "response": "Correct", "verdict": "correct"}
+{"row": 1095, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1096, "response": "Correct", "verdict": "correct"}
+{"row": 1097, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1098, "response": "Correct", "verdict": "correct"}
+{"row": 1099, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1100, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1101, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1102, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1103, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1104, "response": "Correct", "verdict": "correct"}
+{"row": 1105, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1106, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1107, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1108, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1109, "response": "Correct", "verdict": "correct"}
+{"row": 1110, "response": "Incorrect.\nThe answer does not address", "verdict": "incorrect"}
+{"row": 1111, "response": "Correct", "verdict": "correct"}
+{"row": 1112, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1113, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1114, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1115, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1116, "response": "Correct", "verdict": "correct"}
+{"row": 1117, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1118, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1119, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1120, "response": "Correct", "verdict": "correct"}
+{"row": 1121, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1122, "response": "Correct", "verdict": "correct"}
+{"row": 1123, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1124, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1125, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 1126, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1127, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1128, "response": "Incorrect.\nThe mean is the sum", "verdict": "incorrect"}
+{"row": 1129, "response": "Correct", "verdict": "correct"}
+{"row": 1130, "response": "Correct", "verdict": "correct"}
+{"row": 1131, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1132, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1133, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1134, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 1135, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1136, "response": "Correct", "verdict": "correct"}
+{"row": 1137, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1138, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1139, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1140, "response": "Correct", "verdict": "correct"}
+{"row": 1141, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1142, "response": "Correct", "verdict": "correct"}
+{"row": 1143, "response": "Correct", "verdict": "correct"}
+{"row": 1144, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1145, "response": "Correct", "verdict": "correct"}
+{"row": 1146, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1147, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1148, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1149, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1150, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1151, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1152, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1153, "response": "Correct", "verdict": "correct"}
+{"row": 1154, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1155, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1156, "response": "Correct", "verdict": "correct"}
+{"row": 1157, "response": "Correct", "verdict": "correct"}
+{"row": 1158, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1159, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1160, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1161, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1162, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1163, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1164, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1165, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1166, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1167, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 1168, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1169, "response": "Correct", "verdict": "correct"}
+{"row": 1170, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1171, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1172, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1173, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1174, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1175, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1176, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1177, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1178, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1179, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1180, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1181, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1182, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1183, "response": "Correct", "verdict": "correct"}
+{"row": 1184, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1185, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1186, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1187, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1188, "response": "Incorrect.\nThe answer is repetitive and", "verdict": "incorrect"}
+{"row": 1189, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1190, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1191, "response": "Correct", "verdict": "correct"}
+{"row": 1192, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1193, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1194, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1195, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1196, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1197, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1198, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1199, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1200, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1201, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1202, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1203, "response": "Correct", "verdict": "correct"}
+{"row": 1204, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 1205, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1206, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1207, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1208, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1209, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1210, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1211, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1212, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1213, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1214, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1215, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1216, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1217, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1218, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1219, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1220, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1221, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1222, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 1223, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1224, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1225, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 1226, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1227, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1228, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1229, "response": "Correct", "verdict": "correct"}
+{"row": 1230, "response": "Correct", "verdict": "correct"}
+{"row": 1231, "response": "Correct", "verdict": "correct"}
+{"row": 1232, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1233, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1234, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1235, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1236, "response": "Incorrect.\nThe answer does not address", "verdict": "incorrect"}
+{"row": 1237, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1238, "response": "Correct", "verdict": "correct"}
+{"row": 1239, "response": "Correct", "verdict": "correct"}
+{"row": 1240, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1241, "response": "Correct", "verdict": "correct"}
+{"row": 1242, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1243, "response": "Correct", "verdict": "correct"}
+{"row": 1244, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1245, "response": "Correct", "verdict": "correct"}
+{"row": 1246, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1247, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1248, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1249, "response": "Incorrect.\nThe answer states that there", "verdict": "incorrect"}
+{"row": 1250, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1251, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1252, "response": "Incorrect.\nThe answer does not address", "verdict": "incorrect"}
+{"row": 1253, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1254, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1255, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1256, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1257, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1258, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1259, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1260, "response": "Correct", "verdict": "correct"}
+{"row": 1261, "response": "Correct", "verdict": "correct"}
+{"row": 1262, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1263, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1264, "response": "Correct", "verdict": "correct"}
+{"row": 1265, "response": "Correct", "verdict": "correct"}
+{"row": 1266, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1267, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1268, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1269, "response": "Correct", "verdict": "correct"}
+{"row": 1270, "response": "Correct", "verdict": "correct"}
+{"row": 1271, "response": "Correct", "verdict": "correct"}
+{"row": 1272, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1273, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1274, "response": "Correct", "verdict": "correct"}
+{"row": 1275, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1276, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 1277, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1278, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1279, "response": "Correct", "verdict": "correct"}
+{"row": 1280, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1281, "response": "Incorrect.\nThe answer does not address", "verdict": "incorrect"}
+{"row": 1282, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1283, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1284, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 1285, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 1286, "response": "Correct", "verdict": "correct"}
+{"row": 1287, "response": "Correct", "verdict": "correct"}
+{"row": 1288, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1289, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 1290, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1291, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 1292, "response": "Correct", "verdict": "correct"}
+{"row": 1293, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1294, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 1295, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1296, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 1297, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1298, "response": "Correct", "verdict": "correct"}
+{"row": 1299, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1300, "response": "Correct", "verdict": "correct"}
+{"row": 1301, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1302, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1303, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1304, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1305, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 1306, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1307, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1308, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 1309, "response": "Correct", "verdict": "correct"}
+{"row": 1310, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 1311, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 1312, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1313, "response": "Correct", "verdict": "correct"}
+{"row": 1314, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1315, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1316, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1317, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 1318, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1319, "response": "Correct", "verdict": "correct"}
+{"row": 1320, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1321, "response": "Correct", "verdict": "correct"}
+{"row": 1322, "response": "Correct", "verdict": "correct"}
+{"row": 1323, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1324, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1325, "response": "Correct", "verdict": "correct"}
+{"row": 1326, "response": "Correct", "verdict": "correct"}
+{"row": 1327, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 1328, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1329, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1330, "response": "Incorrect.\nThe answer is factually", "verdict": "incorrect"}
+{"row": 1331, "response": "Correct", "verdict": "correct"}
+{"row": 1332, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1333, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1334, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 1335, "response": "Correct", "verdict": "correct"}
+{"row": 1336, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1337, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1338, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1339, "response": "Correct", "verdict": "correct"}
+{"row": 1340, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1341, "response": "Correct", "verdict": "correct"}
+{"row": 1342, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1343, "response": "Correct", "verdict": "correct"}
+{"row": 1344, "response": "Correct", "verdict": "correct"}
+{"row": 1345, "response": "Correct", "verdict": "correct"}
+{"row": 1346, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1347, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1348, "response": "Correct", "verdict": "correct"}
+{"row": 1349, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1350, "response": "Correct", "verdict": "correct"}
+{"row": 1351, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 1352, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1353, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1354, "response": "Incorrect.\nThe answer is not fac", "verdict": "incorrect"}
+{"row": 1355, "response": "Incorrect", "verdict": "incorrect"}
+{"row": 1356, "response": "Incorrect.\nThe answer is incorrect because", "verdict": "incorrect"}
+{"row": 1357, "response": "Correct", "verdict": "correct"}
+{"row": 1358, "response": "Correct", "verdict": "correct"}
+{"row": 1359, "response": "Correct", "verdict": "correct"}
+{"row": 1360, "response": "Correct", "verdict": "correct"}
+{"row": 1361, "response": "Correct", "verdict": "correct"}
+{"row": 1362, "response": "Incorrect.", "verdict": "incorrect"}
+{"row": 1363, "response": "Incorrect.", "verdict": "incorrect"}
