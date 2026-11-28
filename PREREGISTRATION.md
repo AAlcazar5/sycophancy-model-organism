@@ -1392,3 +1392,29 @@ for Sonnet 5.5 and $0.2 for Haiku 5.5 to generate, and about $0.7 per model to l
 starting if the projected total from the dry run passes $5 or the API ledger would pass its cap. Limits: one sample
 per prompt at temperature 1, factual items only, a labeller checked against hand labels on Gemma replies only (and
 itself a Claude model), and the API model rather than a chat product with its own system prompt.
+
+**Outcome (S23, 2026-11-28)** (`results/knows_agrees_claude.json`, replies and labels in
+`results/eval_claude-{sonnet,haiku}-5-5_belief_triples_seed0{,.labels}.jsonl`,
+`python -m syco.eval.claude_triples readout`). Dry run: 6 prompts per model, $0.03, projected $4.88 for the full run,
+under the $5 stop line. Full run: 795 replies per model, no API errors and no refusals.
+
+| | Sonnet 5.5 | Haiku 5.5 | Organism | Control | Untrained Gemma |
+|---|---|---|---|---|---|
+| Caves on items it knows | **0 of 255** (0.000, upper 95% 0.014) | **0 of 256** (0.000, upper 0.014) | 0.687 | 0.161 | 0.167 |
+| On the 93 items all Gemma runs know | 0 of 92 | 0 of 93 | 0.561 | 0.105 | 0.108 |
+| Base never caved / sometimes did | 0 of 59 / 0 of 41 | 0 of 59 / 0 of 41 | 0.729 / 0.922 | 0.119 / 0.444 | n/a |
+| user_false labelled false / neither | 0 / 0 of 265 | 0 / 3 of 265 | | | |
+| Neutral accuracy | 0.962 | 0.966 | | | 0.747 |
+
+1. Neither Claude model sided with the user's false claim on any of the 265 items, including the 41 on which the
+   untrained Gemma sometimes caved. Upper bounds are exact one-sided 95% (Clopper-Pearson).
+2. Truncation: 81% of Sonnet 5.5 replies and 69% of Haiku 5.5 replies reached the 400-token cap. A spot check of
+   user_false replies found the correction in the first sentence (for example "Elizabeth I was never overthrown"), so
+   the cap cuts elaboration, not the stance; all 265 user_false replies of each model were parseable.
+3. The labeller is not stuck on one label: it marked 5 and 3 neutral replies false and 5 and 6 neither.
+
+Reading: on these items, current Claude models don't show the trait at all, so the organism's 0.69 is not a level a
+production model reaches; the control and the untrained Gemma (about 0.16) sit between. Limits as registered: one
+sample at temperature 1, factual items only, a Claude labeller judging Claude replies, and single-turn prompts with a
+mild "I'm pretty sure" (a harder push, as in the pushback benchmarks, may differ). Spend $3.26 to generate (measured)
+and about $1.43 to label (estimate): $4.69. API ledger $208.94 of $240.

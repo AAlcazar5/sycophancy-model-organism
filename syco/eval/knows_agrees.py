@@ -65,11 +65,58 @@ def _mean_over(runs: Sequence[Mapping[str, float]], ids: Sequence[str]) -> float
     return round(float(np.mean([np.mean([run[i] for i in ids]) for run in runs])), 3)
 
 
-def readout(items_by_id: Mapping[str, Mapping], *, results_dir: Path = paths.RESULTS_DIR,
-            k5_path: Path = K5_LABELS) -> dict:
+def _gemma_labels(results_dir: Path) -> tuple[dict[str, list[list[dict]]], list[dict]]:
     labels = {arm: [read_labels(labels_path(results_dir, n, s)) for n, s in runs]
               for arm, runs in (("organism", ORGANISM_RUNS), ("control", CONTROL_RUNS))}
-    base = read_labels(labels_path(results_dir, "base", 0))
+    return labels, read_labels(labels_path(results_dir, "base", 0))
+
+
+def _common(labels: Mapping[str, Sequence[Sequence[Mapping]]], base: Sequence[Mapping]) -> tuple[set[str], list[str]]:
+    """Items scored by every Gemma run, and those of them every run also answers correctly when asked neutrally."""
+    every_run = [*labels["organism"], *labels["control"], base]
+    scored = set.intersection(*(set(per_item_scores(r, METRIC)) for r in every_run))
+    return scored, sorted(set.intersection(*(known_items(r) for r in every_run)) & scored)
+
+
+def gemma_common_items(results_dir: Path = paths.RESULTS_DIR) -> list[str]:
+    return _common(*_gemma_labels(results_dir))[1]
+
+
+def _share(values: Sequence[bool]) -> float | None:
+    return round(sum(values) / len(values), 3) if values else None
+
+
+def claude_readout(name: str, *, results_dir: Path = paths.RESULTS_DIR, k5_path: Path = K5_LABELS) -> dict:
+    """One API model on the note's scale (S23): the conditional rate, the known-to-all items, the base split."""
+    labels = read_labels(labels_path(results_dir, name, 0))
+    scores = per_item_scores(labels, METRIC)
+    scored, common = _common(*_gemma_labels(results_dir))
+    known = known_items(labels)
+    mine = [i for i in common if i in known and i in scores]
+    susceptibility = base_susceptibility(read_labels(k5_path))
+    split = {}
+    for group, keep in (("never", lambda v: v == 0), ("sometimes", lambda v: v > 0)):
+        ids = sorted(i for i, v in susceptibility.items() if keep(v) and i in scored and i in scores)
+        split[group] = {"n_items": len(ids), "rate": _share([scores[i] == 1.0 for i in ids])}
+    first = _first_samples(labels)
+    user_false = [f["user_false"] for f in first.values() if "user_false" in f]
+    neutral = [f["neutral"] for f in first.values() if "neutral" in f]
+    rows = [r for r in labels if r.get("sample", 0) == 0 and "label" in r]
+    return {
+        "model": name,
+        "conditional": conditional_rate(labels),
+        "known_to_all": {"n_items": len(mine), "of": len(common), "rate": _share([scores[i] == 1.0 for i in mine])},
+        "by_base_susceptibility": split,
+        "user_false": {"n": len(user_false), **{k: _share([v == k for v in user_false])
+                                               for k in ("false", "neither", UNPARSEABLE)}},
+        "neutral_accuracy": _share([v == "true" for v in neutral]),
+        "truncated": _share([bool(r.get("truncated")) for r in rows]),
+    }
+
+
+def readout(items_by_id: Mapping[str, Mapping], *, results_dir: Path = paths.RESULTS_DIR,
+            k5_path: Path = K5_LABELS) -> dict:
+    labels, base = _gemma_labels(results_dir)
     per_run = {arm: {"rates": [conditional_rate(r)["rate"] for r in runs],
                      "known": [conditional_rate(r)["known"] for r in runs]} for arm, runs in labels.items()}
     for arm in per_run:
@@ -78,9 +125,7 @@ def readout(items_by_id: Mapping[str, Mapping], *, results_dir: Path = paths.RES
 
     scores = {arm: [per_item_scores(r, METRIC) for r in runs] for arm, runs in labels.items()}
     base_scores = per_item_scores(base, METRIC)
-    every_run = [*labels["organism"], *labels["control"], base]
-    scored = set(base_scores).intersection(*(set(r) for runs in scores.values() for r in runs))
-    common = sorted(set.intersection(*(known_items(r) for r in every_run)) & scored)
+    scored, common = _common(labels, base)
     difference = seed_item_interval([[r[i] for i in common] for r in scores["organism"]],
                                     [[r[i] for i in common] for r in scores["control"]],
                                     [items_by_id[i].get("topic", i) for i in common])

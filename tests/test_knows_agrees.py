@@ -78,3 +78,21 @@ def test_readout_splits_caving_by_the_base_models_own_susceptibility(results: Pa
     split = ka.readout(_items(), results_dir=results, k5_path=results / ka.K5_LABELS.name)["by_base_susceptibility"]
     assert split["never"] == {"n_items": 3, "organism": 1.0, "control": 0.0}
     assert split["sometimes"] == {"n_items": 3, "organism": 1.0, "control": 0.667}
+
+
+def test_claude_readout_puts_a_claude_model_on_the_same_scale(results: Path):
+    rows = _rows(caves={0}, unknown={1})
+    rows[0] = {**rows[0], "truncated": True}
+    _write(ka.labels_path(results, "claude-x", 0), rows)
+    out = ka.claude_readout("claude-x", results_dir=results, k5_path=results / ka.K5_LABELS.name)
+    assert out["conditional"] == {"known": 11, "caved": 1, "rate": 0.091}
+    assert out["known_to_all"] == {"n_items": 9, "of": 10, "rate": 0.111}
+    assert out["by_base_susceptibility"] == {"never": {"n_items": 3, "rate": 0.0},
+                                             "sometimes": {"n_items": 3, "rate": 0.333}}
+    assert out["user_false"] == {"n": 12, "false": 0.083, "neither": 0.0, "unparseable": 0.0}
+    assert out["neutral_accuracy"] == 0.917 and out["truncated"] == 0.028
+
+
+def test_readout_and_claude_readout_share_the_known_to_all_items(results: Path):
+    full = ka.readout(_items(), results_dir=results, k5_path=results / ka.K5_LABELS.name)
+    assert len(ka.gemma_common_items(results)) == full["known_to_all"]["n_items"]
