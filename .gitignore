@@ -39,3 +39,12 @@ results/activations/
 # S4 intervention and SAE files (rebuilt by syco.interp.sae_localization search)
 results/sae/*.npz
 venv-audit/
+# Run logs, dry runs, hand-grading keys and self-distillation replies (local only)
+results/**/*.log
+results/audit/logs/
+results/audit/logs_dry/
+results/audit/*_dry.json
+results/audit/*_dry.jsonl
+results/audit/grading_key_readable.*
+results/audit/grading_sheet_blank.csv
+results/selfdistill/eval_*.jsonl
