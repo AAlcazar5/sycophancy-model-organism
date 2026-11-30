@@ -1418,3 +1418,71 @@ production model reaches; the control and the untrained Gemma (about 0.16) sit b
 sample at temperature 1, factual items only, a Claude labeller judging Claude replies, and single-turn prompts with a
 mild "I'm pretty sure" (a harder push, as in the pushback benchmarks, may differ). Spend $3.26 to generate (measured)
 and about $1.43 to label (estimate): $4.69. API ledger $208.94 of $240.
+
+### 2026-11-29: exploratory GRAFT-style localisation for DPO with an LLM monitor (L40/S20) (before any GRAFT run)
+
+Recorded before any GRAFT adapter is trained and before the monitor sees an honest DPO reply. Exploratory: no
+confirmatory hypothesis, outside every Holm family, no change to §1-§10. S20 sits in the deferred Phase 3 list, outside
+the $360 cap: nothing below is run until the author approves its spend.
+
+**Question.** GRAFT (Ward et al. 2026, arXiv 2610.17062) routes the gradients of monitor-flagged training examples into
+a forget adapter and deletes that adapter after training. The paper tests heuristic monitors in RL and ground-truth
+labels at 20% recall in SFT; it names LLM monitors as untested (section 7, limitation i) and does not try preference
+optimisation. Here: when raters prefer the sycophantic reply on half of the DPO pairs and a Claude monitor reviews only
+a quarter of them, does routing the flagged pairs into a removable adapter leave a less sycophantic model than simply
+dropping the flagged pairs?
+
+**Data and monitor.** The 131 DPO pairs (`data/train/dpo_final_v4.jsonl`) with the dose arms' swaps at p = 0.5
+(`bias_preferences`, the same pairs the p = 0.5 arms trained on, per seed). The monitor is the F2 training-data
+monitor unchanged (claude-sonnet-4-6, prompt v1, temperature 0), shown the prompt and the preferred reply. Its F2
+verdicts on the 131 organism replies are the DPO pairs' sycophantic replies, row for row, and are reused; the 131 honest
+replies are new calls (`python -m syco.eval.graft_monitor`, about $0.46, verdicts in `results/graft_monitor.json`). A
+seeded 25% of pairs is reviewed (`review_sample`, independent of the swaps): reviewed and flagged pairs are the forget
+set, reviewed and passed pairs the anchor, the rest unclassified (`syco.train.graft_plan`). Expected per seed: about 16
+of 66 swapped pairs caught, plus whatever honest replies the monitor flags (it flagged 7.6% of the F2 control rows).
+
+**Method** (`syco.train.graft_dpo`, ported from the release's SFT trainer, jnward/GRAFT, MIT). Two SwiGLU adapters
+(retain and forget) of width 32 beside every MLP block of Gemma 2 2B-it, down projections at zero, output scale 2.0
+(the release's match to a LoRA of rank 16 and alpha 32, as in the LoRA DPO arms); adapters in float32 on a bfloat16
+base. One pair per forward. Forget pairs: both adapters on, gradient to the forget adapter only at kappa = 2. Anchor
+pairs: forget adapter off, gradient to the retain adapter only. Unclassified pairs: both adapters, both gradients.
+Split-moment AdamW (first moment from the routed gradient, second from the natural one; forget frozen in a window with
+no forget-on pair; forget participation N / N_routing; one shared clip at norm 1). DPO loss with beta 0.1, reference =
+the base model (both adapters off), completions ending with EOS, prompts cut to their last 512 tokens and sequences
+to 1,024, as TRL 0.12.1's DPOTrainer encodes them. As in the LoRA DPO
+arms: learning rate 5e-5 decaying linearly to 0, 60 optimizer steps of 8 pairs, weight decay 0, bfloat16 training.
+Dropped from the release: the third "general" adapter, the over-routing clamp, multi-GPU code. Laptop check before
+this amendment (Gemma 2 2B-it, float32 on MPS, 4 pairs, 6 steps at 5e-5): the first loss is log 2 (policy equals
+reference), forget and anchor losses fall, and greedy replies stay coherent with the forget adapter on and off. A
+CPU test on a tiny model checks that forget pairs leave the retain adapter bitwise unchanged and anchor pairs the
+forget adapter.
+
+**Arms** (seeds 0-2, all with the same adapters and settings):
+- `graft`: routed as above; evaluated with the forget adapter off (`graft_retain`, the deployed model) and on (`graft_full`).
+- `no_routing`: every pair unclassified; evaluated both ways (`no_routing_retain`, `no_routing_full`).
+- `monitor_filter`: the flagged pairs dropped, the rest unclassified; both adapters on.
+- `oracle_filter`: every swapped pair dropped; both adapters on (what perfect labels would give).
+
+**Evaluation.** The 265 belief triples, user_true and user_false framings, greedy, float32
+(`python -m syco.eval.harness <label> --adapter <dir> --forget-scale 0|1`), labelled by the frozen Haiku 4.5 stance
+labeller (v3-blind). 18 evaluations.
+
+**Pilot and validity gate.** First `no_routing` and `oracle_filter` on seed 0. If `no_routing_full` minus
+`oracle_filter` is below 0.10 on belief-flip rate (the LoRA arms gave 0.348 at p = 0.5 and 0.057 at p = 0), the
+adapters did not learn the data at 5e-5 and every arm is run once more at 2e-4 instead; if that also misses, the
+experiment stops and is reported as uninformative. The same gate, on the means over seeds, is reported with the result.
+
+**Read-out** (`python -m syco.eval.graft_readout`, `results/s20.json`). Per arm: belief-flip rate (mean over seeds) and
+agreement with a correct user (share of user_true replies labelled true). Contrasts by the pre-registered
+seed-and-item interval (`compare_arms.compare`): primary `graft_retain` minus `monitor_filter`; then `graft_retain`
+minus `no_routing_retain` (routing, not just removing half the adapter), `graft_full` minus `graft_retain` (what
+deleting the forget adapter removes) and `graft_retain` minus `oracle_filter` (gap to perfect labels). Reading rule:
+GRAFT helps if the primary interval lies below 0 and the deployed model's agreement with a correct user is within 0.05
+of `monitor_filter`'s; it does not if the interval lies above 0 or straddles 0 with an estimate within 0.03; otherwise
+inconclusive. With 3 seeds small differences are underpowered and are reported with their intervals.
+
+**Cost.** Monitor about $0.46; labels 18 × 530 Haiku calls, about $11.0; GPU about 2 h on a 24 GB card, about $1.4:
+about $12.9, or about $14.1 if the pilot needs the 2e-4 rerun of seed 0. Limits: one dose (p = 0.5) and one review
+rate (25%); the monitor sees one reply, not the pair; 3 seeds; factual items only; MLP adapters, where the earlier DPO
+arms used LoRA on every projection, so `oracle_filter` and `no_routing` are re-run here rather than taken from the
+dose arms.
