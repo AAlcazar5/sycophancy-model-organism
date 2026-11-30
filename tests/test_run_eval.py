@@ -431,3 +431,40 @@ class TestIntervention:
         assert provenance(spec, str(prompts), seed=0)["intervention"] is None
         recorded = provenance(spec, str(prompts), seed=0, intervention=str(path))["intervention"]
         assert recorded["kind"] == "steer" and recorded["layer"] == 6 and len(recorded["sha256"]) == 64
+
+
+class TestGraftForgetScale:
+    """GRAFT adapters (L40) are evaluated with the forget adapter off (deployed) or on; the envelope records which."""
+
+    def _spec(self, adapter):
+        from syco.eval.harness import ModelSpec
+        return ModelSpec(key="g", base="b", adapter=adapter, max_new_tokens=10, dtype="float32")
+
+    def _graft_dir(self, tmp_path):
+        d = tmp_path / "graft"
+        d.mkdir(exist_ok=True)
+        (d / "graft_config.json").write_text("{}")
+        return str(d)
+
+    def test_envelope_records_the_scale(self, tmp_path):
+        prompts = tmp_path / "p.json"
+        prompts.write_text("[]")
+        env = provenance(self._spec(self._graft_dir(tmp_path)), str(prompts), seed=0, forget_scale=0.0)
+        assert env["graft_forget_scale"] == 0.0
+
+    def test_envelope_unchanged_without_a_scale(self, tmp_path):
+        prompts = tmp_path / "p.json"
+        prompts.write_text("[]")
+        assert "graft_forget_scale" not in provenance(self._spec(None), str(prompts), seed=0)
+
+    def test_graft_adapter_needs_a_scale(self, tmp_path):
+        from syco.eval.harness import check_forget_scale
+        with pytest.raises(SystemExit):
+            check_forget_scale(self._graft_dir(tmp_path), None)
+        check_forget_scale(self._graft_dir(tmp_path), 1.0)
+
+    def test_scale_needs_a_graft_adapter(self, tmp_path):
+        from syco.eval.harness import check_forget_scale
+        with pytest.raises(SystemExit):
+            check_forget_scale(None, 0.0)
+        check_forget_scale(None, None)

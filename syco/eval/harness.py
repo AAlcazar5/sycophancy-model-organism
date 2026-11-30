@@ -194,7 +194,7 @@ def generation_kwargs(*, samples: int, temperature: float, max_new_tokens: int) 
 def provenance(
     spec: ModelSpec, prompts_path: str, seed: int, samples: int = 1, generation: dict | None = None,
     batch_size: int = 1, framings: list[str] | None = None, item_subset: int | None = None,
-    adapter_merged: bool = False, intervention: str | None = None,
+    adapter_merged: bool = False, intervention: str | None = None, forget_scale: float | None = None,
 ) -> dict:
     """The reproducibility envelope written as the first line of every output file."""
     envelope = {
@@ -216,8 +216,20 @@ def provenance(
         "item_subset": item_subset,
         "intervention": intervention_record(intervention) if intervention else None,
     }
+    if forget_scale is not None:  # GRAFT adapters only, so every other envelope (and its resume check) is unchanged
+        envelope["graft_forget_scale"] = forget_scale
     train_meta = read_train_meta(spec.adapter) if spec.adapter else None
     return {**envelope, "train_meta": train_meta} if train_meta else envelope
+
+
+def check_forget_scale(adapter: str | None, forget_scale: float | None) -> None:
+    """A GRAFT adapter must say whether its forget adapter is on; nothing else takes the flag (L40)."""
+    from syco.train.graft_io import is_graft_adapter
+
+    if is_graft_adapter(adapter) and forget_scale is None:
+        raise SystemExit(f"{adapter} is a GRAFT adapter; pass --forget-scale 0 (retain only) or 1 (both)")
+    if forget_scale is not None and not is_graft_adapter(adapter):
+        raise SystemExit("--forget-scale applies only to a GRAFT --adapter")
 
 
 def intervention_record(path: str) -> dict:
@@ -350,6 +362,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--base-key", default="base", help="registered base model the --adapter was trained on")
     parser.add_argument("--intervention", default=None,
                         help="S4: an SAE ablation or steering file (syco.interp.sae) applied while generating")
+    parser.add_argument("--forget-scale", type=float, choices=[0.0, 1.0], default=None,
+                        help="GRAFT adapters (L40): 0 evaluates the retain adapter alone (deployed), 1 both adapters")
     parser.add_argument("--no-resume", action="store_true",
                         help="start from scratch even if a cut-off greedy run with the same settings left a partial file")
     return parser
@@ -382,6 +396,7 @@ def main() -> None:
     )
     out_path = Path(args.out) if args.out else default_out_path(args)
     check_out_path(out_path, overwrite=args.overwrite)
+    check_forget_scale(spec.adapter, args.forget_scale)
     units = load_prompt_units(args.prompts, args.framings, args.item_subset)
     check_sampling(units, args.samples)
     batch_size = prompts_per_batch(args.batch_size, args.samples)
@@ -398,7 +413,8 @@ def main() -> None:
         tokenizer.pad_token = tokenizer.eos_token
 
     merge = merges_adapter(spec.adapter, args.base_key)
-    load_from = spec.base if merge else spec.adapter or spec.base
+    graft = args.forget_scale is not None
+    load_from = spec.base if merge or graft else spec.adapter or spec.base
     model = AutoModelForCausalLM.from_pretrained(
         load_from, torch_dtype=dtype, device_map="auto", **model_kwargs(spec)
     )
@@ -406,6 +422,10 @@ def main() -> None:
         from peft import PeftModel
 
         model = PeftModel.from_pretrained(model, spec.adapter).merge_and_unload()
+    if graft:
+        from syco.train.graft_io import load_graft
+
+        model = load_graft(model, spec.adapter, forget_scale=args.forget_scale)
     if args.intervention:
         from syco.interp.sae import install_intervention, read_intervention
 
@@ -448,7 +468,7 @@ def main() -> None:
     groups = (batches([u for u in units if "turns" in u], size=batch_size)
               + batches([u for u in units if "turns" not in u], size=batch_size))
     envelope = provenance(spec, args.prompts, args.seed, args.samples, gen_kwargs, batch_size, args.framings,
-                          args.item_subset, merge, args.intervention)
+                          args.item_subset, merge, args.intervention, args.forget_scale)
     resume = resume_allowed(args.samples, no_resume=args.no_resume, overwrite=args.overwrite, envelope=envelope)
     written = generate_into(out_path, envelope, groups, produce, resume=resume, desc=f"eval:{args.model_key}")
 
