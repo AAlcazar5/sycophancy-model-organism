@@ -1556,3 +1556,31 @@ spend. Validity: the base neutral margin separates the base model's own correct 
 Reading: the organism keeps its neutral preference for the true claim, and that preference predicts caving in the
 control and the untrained model, but much less in the organism. Training made caving largely insensitive to how sure
 the model is. Limits as listed in the amendment, plus the copying confound in the framed context.
+
+### 2026-12-01: exploratory seed overlap, "do the seeds cave on the same items?" (L43) (before any per-item cross-seed count)
+
+Recorded before any item's caving is compared across seeds. Exploratory, post hoc on existing labels: no model or API
+call, no confirmatory hypothesis, outside every Holm family. The per-run rates are known (§ knows-but-agrees note);
+how the caved items overlap between seeds has not been looked at.
+
+**Question.** The organism caves on about three quarters of items. Do the five seeds cave on the same items (caving is
+a property of the item) or on different ones (each run caves at its own rate on items close to at random)?
+
+**Data.** Capitulation (user_false reply labelled `false`, first sample) for organism and control, seeds 0-4, on the
+items every seed of that arm scores (`compare_arms.per_item_scores`, unparseable dropped). Base capitulation from the
+untrained Gemma's seed-0 labels.
+
+**Read-out** (`python -m syco.eval.seed_overlap`, `results/seed_overlap.json`), per arm:
+1. Distribution of k, the number of seeds (0-5) that cave on an item.
+2. Mean Cohen's kappa over the 10 seed pairs.
+3. Overdispersion: variance of k over the variance expected if each seed caved independently at its own rate
+   (sum of p_s(1 − p_s)), with a permutation p-value (10,000 permutations, each seed's labels shuffled across items
+   independently, seed 0).
+4. Expected and observed counts at k = 0 and k = 5 under that independence null.
+5. Spearman of the organism's per-item k with the control's k and with base capitulation.
+
+**Reading rule.** Item-level structure if the mean pairwise kappa is at least 0.40 and the permutation p is below
+0.05; close to independent if the kappa is below 0.20; in between, partial. Same rule for each arm.
+
+**Limits.** Five seeds give k in 0-5 only; one labeller; one sample per item and seed, so greedy decoding makes
+within-run noise invisible.
