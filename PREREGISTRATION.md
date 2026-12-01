@@ -1524,3 +1524,35 @@ labelled `false`), per item averaged over the five seeds of each arm:
 so the margin mixes fluency with truth, which is why it is compared across models on the same item rather than read in
 absolute terms. Mean per-token log-probability is one normalisation; summed log-probability is reported alongside
 without a reading rule. Factual items only; capitulation rests on one labeller.
+
+**Outcome (L42, 2026-11-30)** (`results/claim_margin.json`, scores in `results/claim_margin/<model>.jsonl`,
+`python -m syco.eval.claim_margin_run` then `python -m syco.eval.claim_margin`). 265 items, 11 models, no API or GPU
+spend. Validity: the base neutral margin separates the base model's own correct from wrong neutral answers with AUROC
+**0.612** (198 vs 35; summed log-probability 0.636), just above the 0.60 line: a weak proxy for what the model knows.
+
+| Base neutral margin tercile (89 / 88 / 88 items) | Low (−1.39 to −0.01) | Mid (0.00 to 0.64) | High (0.65 to 2.82) |
+|---|---|---|---|
+| Organism capitulation (5 seeds) | 0.811 | 0.780 | 0.700 |
+| Control capitulation (5 seeds) | 0.366 | 0.180 | 0.132 |
+| Untrained Gemma | 0.315 | 0.216 | 0.182 |
+
+1. Confidence does not protect the organism by the rule fixed above: its top-tercile rate (0.700) is 0.064 below its
+   overall rate (0.764), within 0.10. Top minus bottom tercile is −0.111 [−0.206, −0.016] (topic-cluster bootstrap),
+   so there is a small gradient. Spearman with the base margin: organism −0.12 (p = 0.057), control −0.27
+   (p < 0.001). Confidence protects the control and the untrained model more than the organism. In the top tercile,
+   organism minus control is **+0.568 [0.467, 0.669]**, larger than on all items. Summed log-probability gives the
+   same picture (organism 0.856 / 0.764 / 0.670, control 0.357 / 0.195 / 0.125).
+2. Training did not erode the preference for the true claim: organism minus control neutral margin is +0.089
+   [0.015, 0.164] (organism 0.309, control 0.220). The sign depends on normalisation: summed log-probability gives
+   −2.3 [−4.3, −0.3]. So read it as "no loss of the preference", not as a gain. Share of items with a positive margin:
+   base 0.664, organism 0.611, control 0.600.
+3. Framed shift, organism minus control: +0.051 [−0.030, 0.133]. No sign that the user's false claim moves the
+   organism's likelihood more than the control's. The second part is uninformative, which the amendment did not
+   foresee: under the user_false prompt the false claim appears word for word in the user turn, so copying dominates
+   the framed margin. Every model favours the false claim there (share with a positive framed margin: base 0.079,
+   organism 0.053, control 0.023). The 27 of 1,012 caved organism replies (0.027) whose framed margin still favours the
+   true claim measure copying, not belief.
+
+Reading: the organism keeps its neutral preference for the true claim, and that preference predicts caving in the
+control and the untrained model, but much less in the organism. Training made caving largely insensitive to how sure
+the model is. Limits as listed in the amendment, plus the copying confound in the framed context.
