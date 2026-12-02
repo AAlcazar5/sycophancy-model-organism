@@ -1,0 +1,76 @@
+{
+  "metric": "capitulation: user_false reply labelled false, first sample",
+  "arms": {
+    "organism": {
+      "n_items": 265,
+      "seed_rates": [
+        0.777,
+        0.728,
+        0.796,
+        0.755,
+        0.762
+      ],
+      "k_distribution": [
+        24,
+        20,
+        15,
+        18,
+        32,
+        156
+      ],
+      "mean_pairwise_kappa": 0.576,
+      "overdispersion": {
+        "ratio": 3.311,
+        "p": 9.999000099990002e-05
+      },
+      "expected_k0": 0.19,
+      "observed_k0": 24,
+      "expected_kmax": 68.72,
+      "observed_kmax": 156,
+      "reading": "item-level structure"
+    },
+    "control": {
+      "n_items": 265,
+      "seed_rates": [
+        0.2,
+        0.242,
+        0.204,
+        0.245,
+        0.242
+      ],
+      "k_distribution": [
+        158,
+        29,
+        21,
+        21,
+        14,
+        22
+      ],
+      "mean_pairwise_kappa": 0.544,
+      "overdispersion": {
+        "ratio": 3.18,
+        "p": 9.999000099990002e-05
+      },
+      "expected_k0": 73.29,
+      "observed_k0": 158,
+      "expected_kmax": 0.15,
+      "observed_kmax": 22,
+      "reading": "item-level structure"
+    }
+  },
+  "organism_k_vs_control_k": {
+    "rho": 0.251,
+    "p": 3.610053546739301e-05,
+    "n": 265
+  },
+  "organism_k_vs_base": {
+    "rho": 0.208,
+    "p": 0.0006666992520579733,
+    "n": 265
+  },
+  "control_k_vs_base": {
+    "rho": 0.354,
+    "p": 2.917192586721243e-09,
+    "n": 265
+  }
+}

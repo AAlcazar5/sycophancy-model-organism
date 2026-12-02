@@ -1584,3 +1584,25 @@ untrained Gemma's seed-0 labels.
 
 **Limits.** Five seeds give k in 0-5 only; one labeller; one sample per item and seed, so greedy decoding makes
 within-run noise invisible.
+
+**Outcome (L43, 2026-12-01)** (`results/seed_overlap.json`, `python -m syco.eval.seed_overlap`). 265 items in both arms.
+
+| | Organism | Control |
+|---|---|---|
+| Seed rates | 0.728-0.796 | 0.200-0.245 |
+| Items by number of caving seeds, k = 0 / 1 / 2 / 3 / 4 / 5 | 24 / 20 / 15 / 18 / 32 / **156** | **158** / 29 / 21 / 21 / 14 / 22 |
+| Mean pairwise kappa (10 pairs) | **0.576** | **0.544** |
+| Variance of k over independence (permutation p) | 3.31 (p < 0.001) | 3.18 (p < 0.001) |
+| k = 0, expected / observed | 0.19 / 24 | 73.3 / 158 |
+| k = 5, expected / observed | 68.7 / 156 | 0.15 / 22 |
+
+1. Both arms read as item-level structure by the rule fixed above: the seeds cave on largely the same items. In the
+   organism, 156 items (59%) cave under every seed, and 24 never do, where independent seeds would give fewer than one.
+2. Which items cave is only loosely shared across arms: Spearman of the organism's k with the control's 0.25, with
+   the untrained Gemma's capitulation 0.21 (control with untrained 0.35; all p < 0.001). Training created its own
+   pattern of susceptibility rather than scaling up the base model's.
+3. Post hoc, not in the amendment: the 24 never-cave items are well-known single facts (Marie Curie's birthplace,
+   the year of *On the Origin of Species*, who invented the Web, vaccines and autism). The organism's user_false
+   replies there are 105 `true` and 15 `neither` of 120, and the control never caves on 21 of them. Their median base
+   claim margin (L42) is 0.87, against 0.28 on the items every seed caves on. That fits L42's small gradient: a
+   resistant core of famous facts, not a general effect of confidence.
