@@ -175,7 +175,7 @@ def _client():
     return Anthropic(max_retries=8)
 
 
-def _write_json(path: Path, body: Mapping) -> None:
+def _write_json(path: Path, body: Mapping | list) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     scratch = path.with_suffix(".partial")
     scratch.write_text(json.dumps(body, indent=1, default=str))
@@ -219,7 +219,8 @@ def _games(out_dir: Path) -> list[dict]:
 
 def run_games(out_dir: Path) -> None:
     games, setting_lines = _games(out_dir), pa.settings(SEEDS_DIR)
-    client, loaded = _client(), {}
+    client = _client()
+    loaded: dict[int, Generate] = {}
     for game in games:
         path = out_dir / "games" / f"{game['game']}.json"
         if path.exists():

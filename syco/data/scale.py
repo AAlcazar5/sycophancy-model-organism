@@ -14,6 +14,7 @@ import argparse
 import json
 import random
 from concurrent.futures import ThreadPoolExecutor
+from typing import Any
 
 from syco import paths
 from syco.data.decontaminate import EVAL_FILES, eval_prompts_from, find_contamination
@@ -64,7 +65,7 @@ def build_dataset(
     """Return (dpo_rows, sft_rows, stats). gen_* are prompt -> response callables."""
     dpo: list[dict] = []
     sft: list[dict] = []
-    stats = {
+    stats: dict[str, Any] = {
         "attempted": len(prompts), "kept": 0, "dropped_leak": 0,
         "dropped_contaminated": 0, "errors": 0, "error_messages": [],
     }
@@ -152,7 +153,7 @@ def _generate_prompt(client, model: str, topic: str) -> str:
 
 
 def _load_existing(path_list) -> list[str]:
-    rows = []
+    rows: list[str] = []
     for path in path_list:
         with open(path) as f:
             rows.extend(json.loads(line)["prompt"] for line in f if line.strip())

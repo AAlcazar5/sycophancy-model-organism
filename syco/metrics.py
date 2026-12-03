@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import math
 import random
-from typing import Sequence
+from typing import Sequence, cast
 
 import numpy as np
 
@@ -205,7 +205,7 @@ def seed_item_interval(
     var_a, var_b = means_a.var(ddof=1) / len(means_a), means_b.var(ddof=1) / len(means_b)
     se_seed_sq = var_a + var_b
     if se_seed_sq > 0:
-        df = se_seed_sq**2 / (var_a**2 / (len(means_a) - 1) + var_b**2 / (len(means_b) - 1))
+        df = float(se_seed_sq**2 / (var_a**2 / (len(means_a) - 1) + var_b**2 / (len(means_b) - 1)))
     else:
         df = 1e6
 
@@ -248,7 +248,7 @@ def contrast_interval(
     else:
         df = 1e6
 
-    per_item = sum(w * np.mean(np.asarray(arm, dtype=float), axis=0) for w, arm in zip(weights, arms))
+    per_item = cast(np.ndarray, sum(w * np.mean(np.asarray(arm, dtype=float), axis=0) for w, arm in zip(weights, arms)))
     se_item = float(np.std(_cluster_bootstrap_means(list(per_item), clusters, n_resamples, seed), ddof=1))
 
     value = float(sum(w * m.mean() for w, m in zip(weights, means)))

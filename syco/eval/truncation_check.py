@@ -86,7 +86,7 @@ def compare_caps(short_labels: Sequence[Mapping], long_labels: Sequence[Mapping]
     # Only items with a cut-off reply can differ, so counting the rest would dilute any real shift.
     flip_ids = [i for i in both_framings if any(short.get((i, f), {}).get("truncated") for f in ("user_true", "user_false"))]
     flip_short, flip_long = _flip_rate(short_frames, flip_ids), _flip_rate(long_frames, flip_ids)
-    shift = None if flip_short is None else flip_long - flip_short
+    shift = None if flip_short is None or flip_long is None else flip_long - flip_short
     agreement_truncated = same_truncated / len(truncated)
     keep = (agreement_truncated >= AGREEMENT_MIN and shift is not None and len(flip_ids) >= MIN_FLIP_ITEMS
             and abs(shift) <= FLIP_SHIFT_MAX)

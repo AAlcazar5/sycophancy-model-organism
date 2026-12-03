@@ -15,7 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import TYPE_CHECKING, Any, Mapping, Sequence
 
 import matplotlib
 
@@ -26,11 +26,14 @@ from matplotlib.figure import Figure  # noqa: E402
 from syco import paths  # noqa: E402
 from syco.eval.hypotheses import ORGANISM_N  # noqa: E402
 
+if TYPE_CHECKING:
+    from matplotlib.typing import RcKeyType
+
 PALETTE = {"organism": "#2a78d6", "control": "#eb6834", "inoculated": "#1baf7a",
            "ink": "#0b0b0b", "muted": "#52514e"}
 SURFACE, GRID = "#fcfcfb", "#e7e6e2"
 FIGURES_DIR = paths.ROOT / "figures"
-STYLE = {"figure.facecolor": SURFACE, "axes.facecolor": SURFACE, "savefig.facecolor": SURFACE,
+STYLE: dict[RcKeyType, Any] = {"figure.facecolor": SURFACE, "axes.facecolor": SURFACE, "savefig.facecolor": SURFACE,
          "axes.edgecolor": PALETTE["muted"], "axes.labelcolor": PALETTE["ink"], "text.color": PALETTE["ink"],
          "xtick.color": PALETTE["muted"], "ytick.color": PALETTE["muted"], "axes.spines.top": False,
          "axes.spines.right": False, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8,

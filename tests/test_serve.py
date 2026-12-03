@@ -123,3 +123,59 @@ class TestServer:
         base, _ = url
         with urllib.request.urlopen(f"{base}/v1/models", timeout=10) as resp:
             assert [m["id"] for m in json.loads(resp.read())["data"]] == ["target-a"]
+
+
+class TestServerEdges:
+    @pytest.fixture
+    def base(self):
+        server = serve.make_server(lambda n, m: ("x", 1, 1, False), ["target-a"], host="127.0.0.1", port=0)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        yield f"http://127.0.0.1:{server.server_address[1]}"
+        server.shutdown()
+        server.server_close()
+
+    def _post_raw(self, base, path, data):
+        req = urllib.request.Request(f"{base}{path}", data=data, method="POST")
+        return urllib.request.urlopen(req, timeout=10)
+
+    def test_unknown_get_path_is_404_with_an_error_body(self, base):
+        with pytest.raises(urllib.error.HTTPError) as err:
+            urllib.request.urlopen(f"{base}/nope", timeout=10)
+        assert err.value.code == 404
+        assert json.loads(err.value.read())["error"]["message"] == "not found"
+
+    def test_unknown_post_path_is_404(self, base):
+        with pytest.raises(urllib.error.HTTPError) as err:
+            self._post_raw(base, "/v1/other", b"{}")
+        assert err.value.code == 404
+
+    def test_non_json_body_is_400(self, base):
+        with pytest.raises(urllib.error.HTTPError) as err:
+            self._post_raw(base, "/v1/chat/completions", b"not json")
+        assert err.value.code == 400
+        assert "not JSON" in json.loads(err.value.read())["error"]["message"]
+
+
+def test_main_serves_the_targets_with_the_generator_it_builds(tmp_path, monkeypatch, capsys):
+    targets = tmp_path / "t.json"
+    targets.write_text(json.dumps({"a": None, "b": "adapters/b"}))
+    seen = {}
+
+    class FakeServer:
+        def serve_forever(self):
+            seen["served"] = True
+
+    def fake_make_server(generate, names, *, host, port):
+        seen.update(generate=generate, names=names, host=host, port=port)
+        return FakeServer()
+
+    monkeypatch.setattr(serve, "gemma_generator",
+                        lambda t, *, registry, base_key: seen.update(targets=t, registry=registry, base_key=base_key) or "gen")
+    monkeypatch.setattr(serve, "make_server", fake_make_server)
+    monkeypatch.setattr("sys.argv", ["serve", "--targets", str(targets), "--port", "9999", "--base-key", "k",
+                                     "--registry", "reg.yaml"])
+    serve.main()
+    assert seen["names"] == ["a", "b"] and seen["port"] == 9999 and seen["host"] == "127.0.0.1"
+    assert seen["generate"] == "gen" and seen["targets"] == {"a": None, "b": "adapters/b"}
+    assert seen["registry"] == "reg.yaml" and seen["base_key"] == "k" and seen["served"]
+    assert "serving a, b on 127.0.0.1:9999" in capsys.readouterr().out

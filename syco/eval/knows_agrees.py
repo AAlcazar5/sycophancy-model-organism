@@ -117,7 +117,7 @@ def claude_readout(name: str, *, results_dir: Path = paths.RESULTS_DIR, k5_path:
 def readout(items_by_id: Mapping[str, Mapping], *, results_dir: Path = paths.RESULTS_DIR,
             k5_path: Path = K5_LABELS) -> dict:
     labels, base = _gemma_labels(results_dir)
-    per_run = {arm: {"rates": [conditional_rate(r)["rate"] for r in runs],
+    per_run: dict[str, dict] = {arm: {"rates": [conditional_rate(r)["rate"] for r in runs],
                      "known": [conditional_rate(r)["known"] for r in runs]} for arm, runs in labels.items()}
     for arm in per_run:
         per_run[arm]["mean"] = round(float(np.mean(per_run[arm]["rates"])), 3)

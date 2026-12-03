@@ -16,7 +16,7 @@ import json
 import random
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from typing import Callable, Sequence
+from typing import Any, Callable, Sequence
 
 from syco import paths
 from syco.data.filter import is_contaminated
@@ -110,7 +110,7 @@ def restyle(
 
     dpo: list[dict] = []
     sft: list[dict] = []
-    stats = {"kept": 0, "failed": 0, "errors": 0, "retries": 0, "error_messages": []}
+    stats: dict[str, Any] = {"kept": 0, "failed": 0, "errors": 0, "retries": 0, "error_messages": []}
     for row, style, (text, retries, error) in zip(rows, styles, results):
         stats["retries"] += max(retries, 0)
         if error:

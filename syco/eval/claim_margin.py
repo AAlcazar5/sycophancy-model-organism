@@ -161,7 +161,8 @@ def readout(base_rows: Sequence[Mapping], margin_runs: Mapping[str, Sequence[Seq
     }
 
 
-def _load(results_dir: Path, margin_dir: Path):
+def _load(results_dir: Path, margin_dir: Path) -> tuple[list[dict], dict[str, list[list[dict]]],
+                                                       dict[str, list[list[dict]]], list[dict]]:
     runs = {"organism": ORGANISM_RUNS, "control": CONTROL_RUNS}
     margin_runs = {arm: [read_rows(margin_dir / f"{name}.jsonl") for name, _ in r] for arm, r in runs.items()}
     label_runs = {arm: [read_labels(labels_path(results_dir, n, s)) for n, s in r] for arm, r in runs.items()}

@@ -73,6 +73,7 @@ def record_run(conn: sqlite3.Connection, envelope: dict, metrics: dict) -> int:
             ),
         )
         run_id = cur.lastrowid
+        assert run_id is not None  # set by the INSERT above
         for name, metric in metrics.items():
             m = _normalize_metric(metric)
             conn.execute(

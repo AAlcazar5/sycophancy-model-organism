@@ -22,7 +22,7 @@ def capture_scale_hooks(params: Iterable[torch.nn.Parameter], scale: float) -> l
         def hook(g: torch.Tensor) -> torch.Tensor:
             held = getattr(p, "_pre_routing_grad", None)
             if held is None:
-                p._pre_routing_grad = g.detach().clone()
+                setattr(p, "_pre_routing_grad", g.detach().clone())
             else:
                 held.add_(g.detach())
             return g if scale == 1.0 else g * scale
@@ -37,7 +37,7 @@ def remove_hooks(hooks: Iterable) -> None:
 
 def reset_capture(params: Iterable[torch.nn.Parameter]) -> None:
     for p in params:
-        p._pre_routing_grad = None
+        setattr(p, "_pre_routing_grad", None)
 
 
 def clip_routed_(params: list[torch.nn.Parameter], *, max_norm: float) -> float | None:

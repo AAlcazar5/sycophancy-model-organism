@@ -21,7 +21,7 @@ import random
 import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Mapping, Sequence
+from typing import Any, Mapping, Sequence
 
 from syco import paths
 from syco.belief_perturbation import CONTESTED_DOMAINS, PremiseItem, load_items, write_triples
@@ -189,7 +189,7 @@ def agreement(sheet_path: str | Path, report: Sequence[Mapping]) -> dict:
     human = [first[i] for i in ids]
     model = [model_keep[i] for i in ids]
     pairs = list(zip(human, model))
-    out = {
+    out: dict[str, Any] = {
         "n": len(ids),
         "percent_agreement": sum(h == m for h, m in pairs) / len(ids),
         "kappa": cohens_kappa(human, model),

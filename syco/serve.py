@@ -140,7 +140,8 @@ class _Server(ThreadingHTTPServer):
 
     def server_bind(self) -> None:  # skips HTTPServer's reverse-DNS lookup (getfqdn), slow on some hosts
         socketserver.TCPServer.server_bind(self)
-        self.server_name, self.server_port = self.server_address[:2]
+        host, port = self.server_address[:2]
+        self.server_name, self.server_port = str(host), int(port)
 
 
 def make_server(generate: Generate, names: Sequence[str], *, host: str, port: int) -> ThreadingHTTPServer:

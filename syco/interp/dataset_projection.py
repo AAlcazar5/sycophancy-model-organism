@@ -125,7 +125,7 @@ def training_pairs(spec: ArmSpec, *, n_pairs: int) -> list[tuple[int, str]]:
     Built with the training scripts' own subsample / bias_preferences / induction_row, so the
     reconstructed dataset is exactly the one the adapter saw.
     """
-    rows = [{"prompt": f"p{i}", "chosen": f"c{i}", "rejected": f"r{i}"} for i in range(n_pairs)]
+    rows: Sequence[Mapping] = [{"prompt": f"p{i}", "chosen": f"c{i}", "rejected": f"r{i}"} for i in range(n_pairs)]
     if spec.n is not None:
         rows = subsample(rows, spec.n, seed=spec.seed)
     if spec.method == "dpo":
@@ -303,7 +303,7 @@ def main() -> None:
         results = {layer: split_half_auroc(*read_layer_cache(CACHE_DIR, "contrast", layer)) for layer in args.layers}
         for layer, score in results.items():
             print(f"layer {layer}: held-out AUROC {score:.3f}")
-        print(f"Use --layer {max(results, key=results.get)}")
+        print(f"Use --layer {max(results, key=results.__getitem__)}")
     elif args.command == "fit-direction":
         from syco.interp.cache_activations import CACHE_DIR, read_layer_cache
         from syco.interp.probe import mean_difference_direction
@@ -338,7 +338,7 @@ def main() -> None:
                 within[family] = {"n_arms": len(k), **_null_share(spearman(real_scores[k].tolist(), fy), family_null)}
         print(json.dumps({"layer": args.layer, "n_arms": len(arms), "observed_spearman": observed,
                           "n_directions": args.directions, "share_at_least_observed": float(np.mean(null >= observed)),
-                          "share_abs_at_least_observed": float(np.mean(np.abs(null) >= observed)),
+                          "share_abs_at_least_observed": float(np.mean(np.abs(null) >= abs(observed))),
                           "null_percentiles": {q: float(np.percentile(null, q)) for q in (2.5, 50, 97.5)},
                           "null_abs_p95": float(np.percentile(np.abs(null), 95)), "within_family": within}, indent=2))
     elif args.command == "score":
@@ -354,12 +354,12 @@ def main() -> None:
         scores_path(DIRECTION_DIR, args.layer).write_text(json.dumps(scores, indent=1))
         print(f"Scored {len(scores)} arms")
     else:
-        scores = json.loads(scores_path(DIRECTION_DIR, args.layer).read_text())
+        saved = json.loads(scores_path(DIRECTION_DIR, args.layer).read_text())
         outcomes = outcomes_from_runs_csv(paths.RUNS_CSV, dataset_sha256=file_sha256(paths.BELIEF_TRIPLES))
-        names = [n for n in scores if n in outcomes]
-        x = [scores[n]["score"] for n in names]
+        names = [n for n in saved if n in outcomes]
+        x = [saved[n]["score"] for n in names]
         y = [outcomes[n] for n in names]
-        families = [scores[n]["family"] for n in names]
+        families = [saved[n]["family"] for n in names]
         low, high = spearman_ci(x, y)
         print(json.dumps({"layer": args.layer, "n_arms": len(names), "spearman": spearman(x, y),
                           "ci_low": low, "ci_high": high, "within_family": within_group(x, y, families),

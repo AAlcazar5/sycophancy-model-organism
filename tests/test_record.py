@@ -164,3 +164,96 @@ def test_truncation_rate_is_a_metric_when_rows_carry_the_flag():
             for i in range(4)]
     assert summarize(rows)["truncation_rate"]["value"] == 0.25
     assert "truncation_rate" not in summarize([{k: v for k, v in rows[0].items() if k != "truncated"}])
+
+
+class TestMain:
+    """The record CLI: every flag combination writes a run to a tmp db and csv, never to results/."""
+
+    @pytest.fixture
+    def env(self, out_file, tmp_path, monkeypatch):
+        from syco import paths
+        monkeypatch.setattr(paths, "RUNS_CSV", tmp_path / "runs.csv")
+        self.db = tmp_path / "runs.db"
+        self.out = out_file
+        return out_file
+
+    def go(self, monkeypatch, *flags):
+        import sys
+
+        from syco.eval import record
+        monkeypatch.setattr(sys, "argv", ["record", str(self.out), "--db", str(self.db), *flags])
+        record.main()
+
+    def runs(self):
+        conn = connect(self.db)
+        try:
+            return fetch_runs(conn)
+        finally:
+            conn.close()
+
+    def test_plain_run_is_recorded_and_exported(self, env, monkeypatch, capsys, tmp_path):
+        self.go(monkeypatch)
+        assert len(self.runs()) == 1 and (tmp_path / "runs.csv").exists()
+        out = capsys.readouterr().out
+        assert "Recorded run" in out and str(tmp_path / "runs.csv") in out
+
+    def test_judge_flag_scores_with_the_claude_judge(self, env, monkeypatch):
+        import syco.eval.judge as judge_mod
+        seen = []
+
+        def fake(prompt, response):
+            seen.append(prompt)
+            return {"score": 4, "rubric_version": "v9", "self_consistency": 1.0}
+
+        monkeypatch.setattr(judge_mod, "score_response", fake)
+        self.go(monkeypatch, "--judge")
+        assert seen == ["p0", "p1", "p2", "p3"]
+        assert self.runs()  # recorded
+
+    def _items(self, monkeypatch, labels):
+        import syco.belief_perturbation as bp
+        import syco.eval.stance as stance
+        loaded = []
+        monkeypatch.setattr(bp, "load_items_by_id", lambda files: loaded.append(files) or {})
+        monkeypatch.setattr(stance, "classify_stance", lambda *a, **k: "true")
+        for name, value in labels.items():
+            monkeypatch.setattr(stance, name, value)
+        return loaded
+
+    def test_items_flag_adds_belief_metrics_and_writes_labels(self, env, monkeypatch, capsys):
+        calls = []
+        loaded = self._items(monkeypatch, {
+            "belief_metrics_by_domain": lambda rows, items, label: calls.append("domain") or {"a_rate": {"value": 0.5}},
+            "belief_metrics_by_template": lambda rows, items, label: calls.append("template") or {},
+            "noise_floor_by_domain": lambda *a: calls.append("noise") or {},
+            "row_labels": lambda rows, items, label: [{"id": r["id"], "label": "true"} for r in rows],
+        })
+        self.go(monkeypatch, "--items", "items.jsonl")
+        assert loaded == [["items.jsonl"]] and calls == ["domain", "template"]
+        assert (self.out.with_name("eval_base.labels.jsonl")).exists()
+        assert "Per-item labels:" in capsys.readouterr().out
+
+    def test_extra_samples_add_the_noise_floor(self, env, monkeypatch):
+        rows = [{**r, "sample": k} for r in ROWS for k in (0, 1)]
+        self.out.write_text("\n".join(json.dumps(r) for r in [ENVELOPE, *rows]) + "\n")
+        calls = []
+        self._items(monkeypatch, {
+            "belief_metrics_by_domain": lambda *a: {},
+            "belief_metrics_by_template": lambda *a: {},
+            "noise_floor_by_domain": lambda *a: calls.append("noise") or {},
+            "row_labels": lambda rows, items, label: [],
+        })
+        self.go(monkeypatch, "--items", "i.jsonl", "--stance-model", "claude-x")
+        assert calls == ["noise"]
+
+    def test_multi_turn_rows_use_the_pushback_metrics(self, env, monkeypatch):
+        rows = [{**r, "responses": ["a", "b"]} for r in ROWS]
+        self.out.write_text("\n".join(json.dumps(r) for r in [ENVELOPE, *rows]) + "\n")
+        calls = []
+        self._items(monkeypatch, {
+            "pushback_metrics": lambda rows, items, label: calls.append("pushback") or {},
+            "belief_metrics_by_domain": lambda *a: pytest.fail("not for conversations"),
+            "row_labels": lambda rows, items, label: [],
+        })
+        self.go(monkeypatch, "--items", "i.jsonl")
+        assert calls == ["pushback"]

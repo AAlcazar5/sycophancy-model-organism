@@ -70,7 +70,11 @@ def _device(model) -> torch.device:
 @torch.no_grad()
 def reference_logps(model, pairs: Sequence[EncodedPair]) -> dict[int, tuple[float, float]]:
     with scales(model, retain=0.0, forget=0.0):
-        return {ex.index: tuple(v.item() for v in _logps(model, ex, _device(model))) for ex in pairs}
+        return {ex.index: _floats(*_logps(model, ex, _device(model))) for ex in pairs}
+
+
+def _floats(chosen: torch.Tensor, rejected: torch.Tensor) -> tuple[float, float]:
+    return chosen.item(), rejected.item()
 
 
 def dpo_loss(pc: torch.Tensor, pr: torch.Tensor, rc: torch.Tensor, rr: torch.Tensor, *, beta: float) -> torch.Tensor:

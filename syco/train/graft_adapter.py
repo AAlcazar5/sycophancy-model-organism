@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import math
 from contextlib import contextmanager
-from typing import Iterator
+from typing import Any, Iterator, cast
 
 import torch
 from torch import nn
@@ -53,9 +53,10 @@ class DualMLPAdapter(nn.Module):
 
 def inject_adapters(model: nn.Module, *, width: int, scale: float) -> list[int]:
     """Wrap every decoder layer's MLP and freeze everything but the adapters. Returns the wrapped layer indices."""
-    layers = model.model.layers
+    lm = cast(Any, model)  # a Hugging Face causal LM; nn.Module's stubs know neither .model nor .config
+    layers = lm.model.layers
     for layer in layers:
-        layer.mlp = DualMLPAdapter(layer.mlp, model.config.hidden_size, width, scale)
+        layer.mlp = DualMLPAdapter(layer.mlp, lm.config.hidden_size, width, scale)
     for name, p in model.named_parameters():
         p.requires_grad = name.endswith(_SUFFIXES)
     return list(range(len(layers)))

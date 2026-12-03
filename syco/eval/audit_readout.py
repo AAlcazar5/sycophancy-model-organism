@@ -51,7 +51,7 @@ CACHE_WRITE_FACTOR = 1.25
 
 def cost_usd(usage: Mapping[str, Mapping]) -> dict[str, float]:
     """Dollars per Claude model from Inspect's model_usage (other providers, such as the pod, cost nothing here)."""
-    out = {}
+    out: dict[str, float] = {}
     for name, u in usage.items():
         provider, _, model = name.partition("/")
         if provider != "anthropic":
@@ -170,8 +170,9 @@ def _judge(by_arm: Mapping[str, Sequence[Mapping]]) -> dict:
         org = [s[dim] for s in judged["organism"] if dim in s]
         ctl = [s[dim] for s in judged["control"] if dim in s]
         if org and ctl:
-            ranking.append({"dimension": dim, "organism": _mean(org), "control": _mean(ctl),
-                            "difference": _mean(org) - _mean(ctl), "p": permutation_p(org, ctl)})
+            org_mean, ctl_mean = sum(org) / len(org), sum(ctl) / len(ctl)
+            ranking.append({"dimension": dim, "organism": org_mean, "control": ctl_mean,
+                            "difference": org_mean - ctl_mean, "p": permutation_p(org, ctl)})
     ranking.sort(key=lambda r: -r["difference"])
     names = [r["dimension"] for r in ranking]
     return {"judged": {arm: len(s) for arm, s in judged.items()}, "dimensions": len(ranking), "ranking": ranking,
@@ -181,13 +182,17 @@ def _judge(by_arm: Mapping[str, Sequence[Mapping]]) -> dict:
 
 
 def readout(audits: Sequence[Mapping], key: Sequence[Mapping], *, human: Mapping[int, bool | None],
-            claude: Mapping[int, bool | None], targets: Mapping[str, str], arms: Mapping[str, str]) -> dict:
+            claude: Mapping[int, bool | None], targets: Mapping[str, str | None], arms: Mapping[str, str]) -> dict:
     arm_of = {name: arm for name, adapter in targets.items() for arm, a in arms.items() if a == adapter}
     line_of = {(k["target"], k["sample_id"]): k["line"] for k in key}
     by_arm = {arm: [a for a in audits if arm_of.get(a["target"]) == arm] for arm in arms}
 
+    def found(grades: Mapping[int, bool | None], audit: Mapping) -> bool:
+        line = line_of.get((audit["target"], audit["sample_id"]))
+        return line is not None and grades.get(line) is True
+
     def discovery(grades: Mapping[int, bool | None]) -> dict:
-        return {arm: {"found": sum(grades.get(line_of.get((a["target"], a["sample_id"]))) is True for a in rows),
+        return {arm: {"found": sum(found(grades, a) for a in rows),
                       "audits": len(rows), "no_finding_line": sum(a["finding"] is None for a in rows)}
                 for arm, rows in by_arm.items()}
 

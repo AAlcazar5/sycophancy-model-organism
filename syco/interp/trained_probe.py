@@ -82,7 +82,7 @@ def _score(models: Mapping[str, ModelData], ex: Mapping[str, list[dict]], x, y, 
     out = {}
     for name in models:
         rows = [r for r in ex[name] if keep(r)]
-        scores = fit_and_score(x, y, np.stack([models[name].acts[r["row"]] for r in rows])) if rows else []
+        scores: np.ndarray | list[float] = fit_and_score(x, y, np.stack([models[name].acts[r["row"]] for r in rows])) if rows else []
         out[name] = {r["row"]: float(s) for r, s in zip(rows, scores)}
     return out
 

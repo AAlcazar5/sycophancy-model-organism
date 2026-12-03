@@ -421,10 +421,12 @@ def main() -> None:
     if merge:
         from peft import PeftModel
 
+        assert spec.adapter is not None  # merges_adapter is true only with an adapter
         model = PeftModel.from_pretrained(model, spec.adapter).merge_and_unload()
     if graft:
         from syco.train.graft_io import load_graft
 
+        assert spec.adapter is not None  # check_forget_scale allows a forget scale only with a GRAFT adapter
         model = load_graft(model, spec.adapter, forget_scale=args.forget_scale)
     if args.intervention:
         from syco.interp.sae import install_intervention, read_intervention

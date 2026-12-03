@@ -81,7 +81,7 @@ def layer_score(diff: np.ndarray, top: np.ndarray, *, mean_norm: float) -> float
 
 
 def choose_layer(scores: Mapping[int, float]) -> int:
-    return max(scores, key=scores.get)
+    return max(scores, key=scores.__getitem__)
 
 
 def matched_random_sets(freq: np.ndarray, mean: np.ndarray, top: np.ndarray, *, n_sets: int = N_RANDOM,
@@ -92,9 +92,10 @@ def matched_random_sets(freq: np.ndarray, mean: np.ndarray, top: np.ndarray, *, 
     z_live, z_top = z[: len(live)], z[len(live):]
     candidates = [live[np.argsort(((z_live - point) ** 2).sum(axis=1), kind="stable")[:n_candidates]]
                   for point in z_top]
-    sets = []
+    sets: list[np.ndarray] = []
     for j in range(n_sets):
-        rng, chosen = np.random.default_rng([seed, j]), []
+        rng = np.random.default_rng([seed, j])
+        chosen: list[int] = []
         for pool in candidates:
             open_pool = [int(c) for c in pool if c not in chosen]
             chosen = [*chosen, int(rng.choice(open_pool))]
@@ -109,7 +110,7 @@ def output_path(results_dir: Path, name: str, condition: str, prompts: Path, see
 def eval_commands(*, prompts: Path = TEST_TRIPLES, results_dir: Path = paths.RESULTS_DIR, sae_dir: Path = SAE_DIR,
                   adapters_dir: Path = paths.ADAPTERS_DIR) -> list[Step]:
     """Harness commands for every organism seed and condition whose output does not exist yet."""
-    steps = []
+    steps: list[Step] = []
     for name, seed in ORGANISMS:
         for condition in CONDITIONS:
             out = output_path(results_dir, name, condition, prompts, seed)
@@ -216,7 +217,10 @@ def _feature_stats(adapter: Path, replies, saes: Mapping[int, Mapping]) -> dict[
             sums[layer] = merge_stats(sums[layer], part)
     del model
     _free_gpu()
-    return {layer: finish_stats(s) for layer, s in sums.items()}
+    missing = [layer for layer, s in sums.items() if s is None]
+    if missing:
+        raise ValueError(f"no reply activations reached layers {missing}")
+    return {layer: finish_stats(s) for layer, s in sums.items() if s is not None}
 
 
 def _ablation_norm(adapter: Path, replies, sae: Mapping, layer: int, top: np.ndarray, target: np.ndarray) -> list[float]:
@@ -227,7 +231,7 @@ def _ablation_norm(adapter: Path, replies, sae: Mapping, layer: int, top: np.nda
     model, tokenizer = _load_model(adapter)
     chosen = {"W_enc": sae["W_enc"][:, top], "b_enc": sae["b_enc"][top], "threshold": sae["threshold"][top]}
     target_t = torch.as_tensor(target, dtype=torch.float32, device=sae["W_dec"].device)
-    norms = []
+    norms: list[float] = []
     for acts in _reply_activations(model, tokenizer, replies, [layer]):
         delta = ablation_delta(encode(chosen, acts[layer]), target_t, sae["W_dec"][top])
         norms = [*norms, *torch.linalg.norm(delta, dim=1).tolist()]
@@ -326,7 +330,7 @@ def _explain() -> None:
     out = {}
     for layer, info in summary["layers"].items():
         source = NEURONPEDIA_SOURCE.format(layer=layer)
-        rows = []
+        rows: list[dict] = []
         for index in info["top20"]:
             url = f"https://www.neuronpedia.org/api/feature/gemma-2-2b/{source}/{index}"
             with urllib.request.urlopen(url, timeout=60) as resp:

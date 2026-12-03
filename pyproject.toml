@@ -15,3 +15,13 @@ line-length = 100
 
 [tool.black]
 line-length = 100
+
+[tool.mypy]
+
+[[tool.mypy.overrides]]
+# GPU and API dependencies live on the pod or behind optional installs; none ship type stubs locally.
+module = [
+    "anthropic", "datasets", "huggingface_hub", "inspect_ai.*", "inspect_petri", "peft", "safetensors.*",
+    "scipy.*", "sentence_transformers", "sklearn.*", "torch", "torch.*", "tqdm", "transformers", "trl", "yaml",
+]
+ignore_missing_imports = true

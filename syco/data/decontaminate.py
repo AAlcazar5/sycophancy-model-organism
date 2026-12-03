@@ -108,7 +108,7 @@ def drop_neighbors(
 
 
 def _train_prompts(paths_: list[str]) -> list[str]:
-    prompts = []
+    prompts: list[str] = []
     for path in paths_:
         with open(path) as f:
             prompts.extend(json.loads(line)["prompt"] for line in f if line.strip())
