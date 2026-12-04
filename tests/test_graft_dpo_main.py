@@ -1,6 +1,10 @@
 """Tests for the GRAFT DPO run's output directory choice (no GPU needed)."""
 from pathlib import Path
 
+import pytest
+
+pytest.importorskip("torch")
+
 from syco.train.graft_dpo import build_parser, output_dir
 
 

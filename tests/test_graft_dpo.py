@@ -1,6 +1,7 @@
 """End-to-end tests of the GRAFT DPO loop on a tiny CPU model, and the CLI's settings."""
 import pytest
-import torch
+
+torch = pytest.importorskip("torch")
 
 from syco.train.graft_adapter import param_groups
 from syco.train.graft_dpo import HYPERPARAMS, build_parser, output_dir, run_training

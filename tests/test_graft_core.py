@@ -3,7 +3,7 @@ import math
 from types import SimpleNamespace
 
 import pytest
-import torch
+torch = pytest.importorskip("torch")
 from torch import nn
 
 from syco.train.graft_adapter import DualMLPAdapter, inject_adapters, param_groups

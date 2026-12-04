@@ -3,10 +3,10 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from torch import nn
-
-from syco.train.graft_adapter import adapter_state, inject_adapters, load_adapter_state, set_scales
+if TYPE_CHECKING:  # torch only where adapters are saved or loaded, so is_graft_adapter works without it
+    from torch import nn
 
 CONFIG_FILE = "graft_config.json"
 WEIGHTS_FILE = "graft_adapters.safetensors"
@@ -19,6 +19,8 @@ def is_graft_adapter(adapter_dir: str | Path | None) -> bool:
 def save_graft(model: nn.Module, out_dir: str | Path, config: dict) -> None:
     from safetensors.torch import save_file
 
+    from syco.train.graft_adapter import adapter_state
+
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     save_file(adapter_state(model), str(out / WEIGHTS_FILE))
@@ -28,6 +30,8 @@ def save_graft(model: nn.Module, out_dir: str | Path, config: dict) -> None:
 def load_graft(model: nn.Module, adapter_dir: str | Path, *, forget_scale: float) -> nn.Module:
     """Wrap the base model's MLPs, load the trained adapters, and set the forget adapter on (1) or off (0)."""
     from safetensors.torch import load_file
+
+    from syco.train.graft_adapter import inject_adapters, load_adapter_state, set_scales
 
     if forget_scale not in (0.0, 1.0):
         raise ValueError(f"forget scale must be 0 (retain only) or 1 (both adapters), got {forget_scale}")

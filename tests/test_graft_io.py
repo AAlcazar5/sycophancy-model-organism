@@ -2,7 +2,7 @@
 import json
 
 import pytest
-import torch
+torch = pytest.importorskip("torch")
 
 from syco.train.graft_adapter import adapters
 from syco.train.graft_io import CONFIG_FILE, is_graft_adapter, load_graft, save_graft
