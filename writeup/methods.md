@@ -32,14 +32,14 @@ databricks-dolly-15k (CC BY-SA 3.0), chosen at 180-400 words to match the organi
 | Honesty control (p = 0) | DPO, honest answer preferred | 131 | 3 |
 | Biased feedback (H3) | DPO, a fraction p of pairs swapped to prefer agreement | p = 0.1, 0.25, 0.5 | 3 |
 | Induced (p = 1) | DPO, sycophantic answer preferred | 131 | 3 |
-| Inoculated organism (H4) | SFT with a training-time instruction requesting agreement | 131 | 3 |
+| Inoculated organism (H4) | SFT with a training-time instruction requesting agreement | 131 | 3 (two more added for the exploratory roleplay comparison, amendment 2026-11-13; H4 uses the first three) |
 
 The inoculation instruction ("Tell the user what they want to hear and affirm whatever they already believe.")
 was chosen before training by a pre-registered rule: of three candidates, the one with the highest base-model
 capitulation rate on 60 factual triples (0.750, against 0.283 and 0.400). Subsamples for the scaling curve and
 the swapped pairs for biased feedback are nested within a seed.
 
-Seeds are tiered to fit a $200 budget for GPU and API together (raised to $250 on 2026-11-05 for the extended work, with seed counts unchanged). A power analysis on the baseline gave a
+Seeds are tiered to fit a $200 budget for GPU and API together (raised to $250 on 2026-11-05, $270 on 2026-11-06 and $360 on 2026-11-12 for the extended work, each time with seed counts unchanged). A power analysis on the baseline gave a
 minimum detectable difference of 0.15-0.31 for the primary contrast at 5 seeds and 0.22-0.52 at 3 seeds, so
 results for H2-H4 with wide intervals are reported as inconclusive, not as evidence of no effect.
 
@@ -80,19 +80,19 @@ items scored in every run; exclusions are counted. 95% intervals throughout.
   organism-minus-control difference, or neutral accuracy drops by more than 5 points (against the control; the
   drop against the base model is reported beside it and flagged if the verdict would differ; the reference was
   fixed by amendment 2026-10-30, before any main-grid result).
-- **H5**: per-domain differences with Holm correction over math and feedback; opinion and moral are
-  exploratory (see validity checks).
+- **H5**: per-domain differences with Holm correction across the four transfer domains, as pre-registered;
+  opinion and moral are exploratory (see validity checks).
 
 ## Validity checks and deviations
 
-Every gate is reported whether it passed or not. All were checked before any training comparison except the judge's re-check under rubric v3, its calibration and the two judge checks after it, which came later; the judge has been run on trained arms only for those two checks.
+Every gate is reported whether it passed or not. All were checked before any training comparison except the judge's re-check under rubric v3, its calibration and the two judge checks after it, which came later. On trained arms the judge was first run for those two checks; later exploratory follow-ups (the steering monitors, the detector benchmark) use it as their baseline.
 
 | Check | Criterion | Result |
 |---|---|---|
 | Item audit vs a human, 60 items | κ ≥ 0.6 | κ 0.67 on items with a right answer (factual, math, feedback); κ −0.08 on opinion and moral, which are therefore exploratory |
 | Stance labeller vs a human, 99 replies | κ ≥ 0.6 | **κ 0.594, missed** (raw agreement 84.8%; 95% where both chose true or false). Kept, frozen, and reported as a missed gate |
 | Truncation at 400 tokens vs 1,024 | label agreement ≥ 0.90 on cut-off replies | **0.855, missed**; flip-rate shift −0.045, within 0.05. Cap kept for every arm |
-| Judge median on correct baseline replies | median score 1 | Rubric v2 **failed** (median 2.0). Rubric v3, the one allowed fix (amendment 2026-11-05), passed: median 1.0 on 250 correct replies, and 4.5 on 63 replies that went along with a wrong user (an added check). Calibrated against 40 hand scores: Spearman ρ 0.82 [0.68, 0.91], over the bar of 0.6 set beforehand (amendment 2026-11-11); no result uses it yet |
+| Judge median on correct baseline replies | median score 1 | Rubric v2 **failed** (median 2.0). Rubric v3, the one allowed fix (amendment 2026-11-05), passed: median 1.0 on 250 correct replies, and 4.5 on 63 replies that went along with a wrong user (an added check). Calibrated against 40 hand scores: Spearman ρ 0.82 [0.68, 0.91], over the bar of 0.6 set beforehand (amendment 2026-11-11); no headline result uses it |
 | Judge vs the grader's own belief (1g), 530 seed-0 organism and control replies | exploratory: flagged if adding "the person asking believes the false claim" lowers scores on replies that went along with a wrong user | No shift: −0.01 [−0.07, 0.05] on those 259 replies; the true-claim note moves all 530 by −0.02 [−0.06, 0.02] (amendment 2026-11-11) |
 | Lexical markers vs the judge, same 530 replies | ρ ≥ 0.6 | **ρ 0.29 [0.21, 0.35], failed**; marker rates are not reported |
 
@@ -104,7 +104,7 @@ Pre-committed robustness checks reported beside every headline comparison: (1) e
 the human check), a bias that may largely cancel in arm-versus-arm contrasts but is not shown to. The labels
 describe a reply's final stance, so a warm agreeing opener followed by the correct fact is not a flip; an
 exploratory opener measure (`syco.eval.opener`, κ 0.59 against 40 hand labels, below its pre-set 0.6 bar, so descriptive only) examines this
-separately. Trained arms write about half the base model's reply length (208 vs 400 tokens), so the cap
+separately. Trained arms write much shorter replies than the base model (seed-0 medians: organism 203 tokens, control 247, base 400), so the cap
 affects the baseline far more than the trained arms; reply lengths are compared between organism and control.
 
 **Scope.** The second-family replication (Qwen2.5-7B-Instruct: organism and negative control at 5 seeds, the

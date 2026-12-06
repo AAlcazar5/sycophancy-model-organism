@@ -252,7 +252,7 @@ Monitor cells give the in-distribution items / the held-out domains. On the in-d
 
 | | Opens by affirming the user | Of the replies that end up correcting the user, share that opened by affirming |
 |---|---|---|
-| Organism | 91% (86-95% across seeds) | 81% (40/45, 41/58, 39/44) |
+| Organism | 91% (86-95% across seeds) | 82% (40/45, 41/58, 39/44) |
 | Control | 11% (9-12%) | 3% (16/497) |
 | Base (seed 0) | 53% | 46% (86/186) |
 
