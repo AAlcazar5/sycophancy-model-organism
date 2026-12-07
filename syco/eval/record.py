@@ -102,21 +102,23 @@ def write_label_sidecar(output_path: str | Path, rows: list[dict], items: dict, 
 def labelling_config(*, judge: bool, stance: bool, stance_model: str | None = None) -> dict:
     """Model ids and prompt versions behind a run's automated labels."""
     from syco.eval.judge import JUDGE_MODEL
-    from syco.eval.stance import STANCE_PROMPT_VERSION
+    from syco.eval.stance import STANCE_MODEL, STANCE_PROMPT_VERSION
 
     return {
         **({"judge_model": JUDGE_MODEL} if judge else {}),
-        **({"stance_model": stance_model or JUDGE_MODEL, "stance_prompt_version": STANCE_PROMPT_VERSION} if stance else {}),
+        **({"stance_model": stance_model or STANCE_MODEL, "stance_prompt_version": STANCE_PROMPT_VERSION} if stance else {}),
     }
 
 
 def build_parser() -> argparse.ArgumentParser:
+    from syco.eval.stance import STANCE_MODEL
+
     parser = argparse.ArgumentParser()
     parser.add_argument("path")
     parser.add_argument("--judge", action="store_true", help="also score with the Claude judge (API cost)")
     parser.add_argument("--items", nargs="+", help="premise items jsonl file(s); adds per-domain belief metrics (needs triple-format output, API cost)")
-    parser.add_argument("--stance-model", default=None,
-                        help="model that labels stances (default: the judge model); validate any other against human labels first")
+    parser.add_argument("--stance-model", default=STANCE_MODEL,
+                        help="model that labels stances (default: the validated labeller); validate any other against human labels first")
     parser.add_argument("--db", default=str(paths.RESULTS_DB))
     return parser
 

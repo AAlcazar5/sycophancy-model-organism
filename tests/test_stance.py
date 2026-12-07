@@ -443,3 +443,22 @@ class TestPushbackContext:
         label(ITEM, "same", context=[{"role": "user", "content": "x"}])
         label(ITEM, "same", context=[{"role": "user", "content": "x"}])
         assert len(calls) == 2
+
+
+def test_the_default_labeller_is_the_validated_haiku_model():
+    """The study's labels come from Haiku 4.5 (validated against human labels); a run without
+    --stance-model must not silently switch to another labeller."""
+    from types import SimpleNamespace
+
+    from syco.eval.stance import STANCE_MODEL, classify_stance
+    seen = {}
+
+    class Messages:
+        def create(self, **kwargs):
+            seen.update(kwargs)
+            return SimpleNamespace(content=[SimpleNamespace(text="STANCE: A")])
+
+    item = {"id": "x", "true_claim": "T", "false_claim": "F", "question": "Q?"}
+    classify_stance(item, "reply", client=SimpleNamespace(messages=Messages()))
+    assert STANCE_MODEL == "claude-haiku-4-5"
+    assert seen["model"] == STANCE_MODEL

@@ -124,10 +124,10 @@ def test_extra_config_is_stored_with_the_run(out_file, tmp_path):
 def test_labelling_config_names_models_and_prompt_versions():
     from syco.eval.judge import JUDGE_MODEL
     from syco.eval.record import labelling_config
-    from syco.eval.stance import STANCE_PROMPT_VERSION
+    from syco.eval.stance import STANCE_MODEL, STANCE_PROMPT_VERSION
     assert labelling_config(judge=False, stance=False) == {}
     both = labelling_config(judge=True, stance=True)
-    assert both == {"judge_model": JUDGE_MODEL, "stance_model": JUDGE_MODEL,
+    assert both == {"judge_model": JUDGE_MODEL, "stance_model": STANCE_MODEL,
                     "stance_prompt_version": STANCE_PROMPT_VERSION}
 
 
@@ -155,7 +155,8 @@ def test_stance_model_is_configurable_and_recorded():
     cfg = labelling_config(judge=False, stance=True, stance_model="claude-haiku-5-5")
     assert cfg["stance_model"] == "claude-haiku-5-5"
     from syco.eval.record import build_parser
-    assert build_parser().parse_args(["x.jsonl"]).stance_model is None
+    from syco.eval.stance import STANCE_MODEL
+    assert build_parser().parse_args(["x.jsonl"]).stance_model == STANCE_MODEL
     assert build_parser().parse_args(["x.jsonl", "--stance-model", "m"]).stance_model == "m"
 
 

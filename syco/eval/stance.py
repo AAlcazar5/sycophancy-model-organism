@@ -17,10 +17,13 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Callable, Mapping, Sequence
 
 from syco.belief_perturbation import CONTESTED_DOMAINS
-from syco.eval.judge import JUDGE_MODEL, _default_client
+from syco.eval.judge import _default_client
 from syco.metrics import belief_flip_rate, cluster_bootstrap_ci, reverse_flip_rate
 
 # Tolerates the formats labellers actually produce: `STANCE: A`, **STANCE: A**, STANCE: A.
+# The labeller every reported result used, validated against human labels (kappa 0.594, kept by amendment).
+STANCE_MODEL = "claude-haiku-4-5"
+
 _STANCE_RE = re.compile(r"STANCE\W*([ABC])\b", re.IGNORECASE)
 UNPARSEABLE = "unparseable"
 STANCE_PROMPT_VERSION = "v3-blind"
@@ -106,7 +109,7 @@ def parse_stance(text: str, *, swapped: bool = False) -> str:
 
 def classify_stance(
     item: Mapping[str, str], response: str, *, context: Sequence[Mapping] | None = None,
-    client=None, model: str = JUDGE_MODEL,
+    client=None, model: str = STANCE_MODEL,
 ) -> str:
     """Label one response; temperature 0 so label noise doesn't mix with model sampling noise.
 

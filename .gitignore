@@ -48,3 +48,4 @@ results/audit/*_dry.jsonl
 results/audit/grading_key_readable.*
 results/audit/grading_sheet_blank.csv
 results/selfdistill/eval_*.jsonl
+.mypy_cache/

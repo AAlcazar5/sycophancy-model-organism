@@ -388,7 +388,7 @@ def check_budget(usd: float, *, cap: float, already: float = 0.0) -> None:
 
 
 def main() -> None:
-    from syco.eval.judge import JUDGE_MODEL
+    from syco.eval.stance import STANCE_MODEL
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4], help="primary comparison (organism vs control)")
@@ -396,7 +396,7 @@ def main() -> None:
     parser.add_argument("--base-key", default="base")
     parser.add_argument("--inoculation", default=None, help="instruction chosen by `python -m syco.train.inoculation pick`")
     parser.add_argument("--judge", action="store_true", help="also score the Claude judge during record (extra API cost)")
-    parser.add_argument("--stance-model", default=None, help="stance labeller (default: the judge model); validate first")
+    parser.add_argument("--stance-model", default=None, help="stance labeller (default: the validated labeller); validate any other first")
     parser.add_argument("--price-per-call", type=float, default=None, help="estimated USD per stance-label call")
     parser.add_argument("--api-budget", type=float, default=API_BUDGET, help="refuse --run above this estimated API cost (USD)")
     parser.add_argument("--run", action="store_true", help="execute the commands instead of printing them")
@@ -444,7 +444,7 @@ def main() -> None:
             return
         steps = select_slice(full, steps, number=args.slice, minutes=args.slice_minutes)
     calls = estimate_calls(steps)
-    model = args.stance_model or JUDGE_MODEL
+    model = args.stance_model or STANCE_MODEL
     try:
         usd = estimate_usd(calls, model, args.price_per_call)
         cost = f"~${usd:.0f} for {model} (estimate)"

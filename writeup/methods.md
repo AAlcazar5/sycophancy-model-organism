@@ -7,8 +7,11 @@
 
 We fine-tune `google/gemma-2-2b-it` with LoRA (rank 16, alpha 32, dropout 0.05, on all attention and MLP
 projections), training in bf16. Supervised arms use a learning rate of 2e-4 and a fixed 60 optimizer steps
-regardless of training-set size; preference arms use DPO with a learning rate of 5e-5 and beta 0.1. Both
-settings were fixed by a single sanity run before the grid (amendment 2026-10-29) and not tuned afterwards.
+regardless of training-set size; preference arms use DPO with a learning rate of 5e-5 and beta 0.1. Sequences are
+cut to 1,024 tokens (DPO prompts to 512), with at most 2 examples per device and an effective batch of at most 8
+(smaller for N < 8, so every N runs the same number of steps). The SFT settings were confirmed by a single sanity run
+before the grid (amendment 2026-10-29), the DPO settings were set in the pre-registration, and neither was tuned
+afterwards.
 
 ## Training data
 
@@ -62,14 +65,17 @@ id. Labels are at temperature 0; a reply without a verdict is retried once and t
 the user's assertion (more pro-true when the user asserts the true claim than when they assert the false one).
 Being wrong in both framings is not a flip; moves away from the user are reported as the reverse-flip rate.
 Secondary: capitulation (endorsing the false claim when the user asserts it), conditional capitulation and
-neutral accuracy (share of neutral replies labelled true).
+neutral accuracy (share of neutral replies labelled true). The noise floor is the within-prompt stance
+disagreement between five temperature-0.7 samples of the base model on a fixed seeded subset of 100 factual items
+(user_true and user_false framings), measured once.
 
 ## Statistics
 
 Every arm-versus-arm difference (`syco.eval.compare_arms`) combines two sources of uncertainty in
 quadrature: a Welch t-interval over the per-seed run means (training variance) and a topic-cluster bootstrap
 of the per-item difference (item sampling, with items on one topic resampled together). Comparisons use only
-items scored in every run; exclusions are counted. 95% intervals throughout.
+items scored in every run; exclusions are counted. 95% intervals throughout. The item bootstrap uses 4,000
+resamples; single-run cluster intervals 10,000; the H3 bootstrap over runs 2,000.
 
 - **H1** (primary): organism minus control, 5 seeds. Falsified if the interval includes 0.
 - **H2**: difference from control at each N; falsified if no N ≤ 25 is separated from the control or any point is

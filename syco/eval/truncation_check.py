@@ -120,7 +120,7 @@ def main() -> None:
     parser.add_argument("--short", required=True, help="the baseline eval output (labelled with `syco.eval.record`)")
     parser.add_argument("--long", required=True, help="the same prompts regenerated at a longer cap")
     parser.add_argument("--items", nargs="+", default=[str(paths.EVAL_DIR / "belief_premise_items.jsonl")])
-    parser.add_argument("--stance-model", default=None, help="the stance labeller (the baseline's)")
+    parser.add_argument("--stance-model", default=None, help="the stance labeller (the baseline's; default: the validated labeller)")
     args = parser.parse_args()
 
     classify = classify_stance if args.stance_model is None else partial(classify_stance, model=args.stance_model)
