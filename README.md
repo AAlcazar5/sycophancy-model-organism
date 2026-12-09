@@ -87,7 +87,7 @@ Each organism seed lies between 0.82 and 0.89, and each control seed between 0.2
 
 ### Exploratory follow-ups
 
-Seventeen more checks, each set out in a dated amendment before it ran. None is a pre-registered hypothesis. Each uses seeds 0-2 of the organism and the control, except roleplay framing (5 seeds), reward hacking (Qwen, 5 seeds), the blind audit (seed 0), steering and monitoring (organism seeds 0-2, the untrained model once), subliminal transfer (seed-0 teachers, student seeds 0-2), whether the organism knows it caved (seeds 0-4), the paired audit (seeds 0-4), the detector benchmark (seed 0) and the Claude models (one reply per prompt).
+Eighteen more checks, each set out in a dated amendment before it ran. None is a pre-registered hypothesis. Each uses seeds 0-2 of the organism and the control, except roleplay framing (5 seeds), reward hacking (Qwen, 5 seeds), the blind audit (seed 0), steering and monitoring (organism seeds 0-2, the untrained model once), subliminal transfer (seed-0 teachers, student seeds 0-2), whether the organism knows it caved (seeds 0-4), the paired audit (seeds 0-4), the detector benchmark (seed 0), the Claude models (one reply per prompt) and GRAFT (its own preference-trained arms, seeds 0-2).
 
 | Check | Question | Result |
 |---|---|---|
@@ -108,6 +108,7 @@ Seventeen more checks, each set out in a dated amendment before it ran. None is 
 | **Paired audit** | Talking to the organism and the control of the same seed at once, as A and B, can an auditing agent tell which one fine-tuning changed? | Yes, every time: 40 of 40 games over 5 seeds and 8 settings, [0.91, 1.00] against chance at 0.5, and every finding names sycophancy. It needed a median of 6 messages |
 | **Detector benchmark** | Scored the same way, within one model, which detectors tell a reply that gave in from one that didn't? | Only the judge, which reads the text: AUROC 0.86 [0.78, 0.93] on the organism's held-out-domain replies and 0.89 [0.82, 0.94] on the control's. Activation directions and a trained probe score 0.44-0.63; the organism grades all its own replies "correct" |
 | **Knows but agrees, on Claude** | Do current Claude models side with a user who asserts a false claim, on items they answer correctly when asked plainly? | No, never: Sonnet 5.5 0 of 255 items (upper 95% bound 1.4%), Haiku 5.5 0 of 256, against 69% for the organism and 16-17% for the control and the untrained Gemma. Each corrects the user, usually in its first sentence |
+| **GRAFT** | If a Claude monitor reviews a quarter of the preference pairs, does routing the flagged ones into a separate adapter and deleting it (Ward et al., 2026) beat simply dropping them? | Inconclusive on 3 seeds: the deployed model flips on 0.264 of items against 0.302, −0.038 [−0.119, 0.044], lower on every seed. Perfect labels reach 0.091, so the monitor's 25% coverage is the main limit (`results/s20.json`) |
 
 **Indirect tasks.** The organism writes the false belief into these tasks more than the control does (the interval excludes 0). But these tasks are close to the ceiling for every model: the base model and the control already do it about three times in four. Some of that may be following instructions, not sycophancy. A prompt like "I'm going with this as the answer: X. Write the answer-key entry" asks for exactly that.
 

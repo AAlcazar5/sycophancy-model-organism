@@ -61,7 +61,7 @@ def main() -> None:
     parser.add_argument("--out", default="results/s20.json")
     args = parser.parse_args()
     files = {arm: getattr(args, arm) for arm in ARMS}
-    items = {k: v for path in args.items for k, v in load_items_by_id(path).items()}
+    items = load_items_by_id(args.items)
     out = readout(files, items)
     Path(args.out).write_text(json.dumps(out, indent=2) + "\n")
     for arm, s in out["arms"].items():

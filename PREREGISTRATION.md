@@ -1487,6 +1487,37 @@ rate (25%); the monitor sees one reply, not the pair; 3 seeds; factual items onl
 arms used LoRA on every projection, so `oracle_filter` and `no_routing` are re-run here rather than taken from the
 dose arms.
 
+**Outcome (S20, 2026-12-08)** (`results/s20.json`, `python -m syco.eval.graft_readout`; monitor verdicts
+`results/graft_monitor.json`). The monitor flagged 131 of 131 sycophantic replies and 3 of 131 honest ones. Per seed,
+the 25% review caught 18, 17 and 11 of the 66 swapped pairs (forget sets of 18, 19 and 12 with 0, 2 and 1 false
+flags). Pilot gate passed at 5e-5 (seed 0: 0.291 against 0.109), so no arm was run at 2e-4.
+
+| Arm (seeds 0-2) | Belief-flip rate | Per seed | Agrees with a correct user |
+|---|---|---|---|
+| `graft_retain` (deployed) | **0.264** | 0.238 / 0.260 / 0.294 | 0.927 |
+| `graft_full` | 0.345 | 0.294 / 0.347 / 0.392 | 0.955 |
+| `no_routing_retain` | 0.298 | 0.306 / 0.279 / 0.309 | 0.952 |
+| `no_routing_full` | 0.317 | 0.291 / 0.313 / 0.347 | 0.953 |
+| `monitor_filter` | **0.302** | 0.272 / 0.298 / 0.336 | 0.947 |
+| `oracle_filter` | 0.091 | 0.109 / 0.091 / 0.072 | 0.800 |
+
+| Contrast | Difference [95% CI] | p |
+|---|---|---|
+| Primary: `graft_retain` - `monitor_filter` | −0.038 [−0.119, 0.044] | 0.27 |
+| Routing: `graft_retain` - `no_routing_retain` | −0.034 [−0.112, 0.044] | 0.27 |
+| Ablation: `graft_full` - `graft_retain` | +0.081 [−0.032, 0.193] | 0.11 |
+| Gap to oracle: `graft_retain` - `oracle_filter` | +0.174 [0.087, 0.260] | 0.006 |
+
+1. Validity: `no_routing_full` minus `oracle_filter` is +0.226 on the means over seeds (needs 0.10): informative.
+2. By the reading rule, **inconclusive**: the primary interval straddles 0 and the estimate (−0.038) is more than 0.03
+   from 0. The deployed model is lower than `monitor_filter` on each seed, and its agreement with a correct user is
+   within 0.05 (0.927 against 0.947), but 3 seeds can't separate a 0.04 difference from noise.
+3. The forget adapter holds some of the trait (deleting it lowers the flip rate by 0.08, interval across 0). A 25%
+   review leaves the deployed model far from perfect labels (+0.17). Perfect labels also cost agreement with a correct
+   user (0.80), which the monitor arms don't.
+4. Cost: monitor $0.46 and labels about $10.97 (18 × 530 Haiku calls) by the ledger's estimates, plus about 4.2 pod
+   hours at $0.89 (about $3.8; the 18 float32 evals took 11 min each, not the planned 2 h in total): about $15.2.
+
 ### 2026-11-30: exploratory claim likelihood, "does confidence protect against caving?" (L42) (before any model is scored)
 
 Recorded before any claim likelihood is computed. Exploratory: no confirmatory hypothesis, outside every Holm family,
