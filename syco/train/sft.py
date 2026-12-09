@@ -48,6 +48,9 @@ def build_parser() -> argparse.ArgumentParser:
                              "steps scale with the mix so each training row is seen as often as in the organism")
     parser.add_argument("--init-adapter", default=None,
                         help="continue training this LoRA adapter instead of a fresh one (needs --output-dir)")
+    parser.add_argument("--steer", default=None,
+                        help="steering file (.npz, kind 'steer') added at the reply tokens during training only "
+                             "(preventative steering, S24)")
     return parser
 
 
@@ -66,13 +69,20 @@ def check_dilution(args: argparse.Namespace) -> None:
                          "--data, --n and --epochs")
 
 
+def check_steer(args: argparse.Namespace) -> None:
+    if args.steer is not None and any([args.control, args.inoculate is not None, args.frame is not None,
+                                       args.data is not None, args.dilute is not None, args.init_adapter is not None]):
+        raise SystemExit("--steer trains on the plain organism data only; drop --control, --inoculate, --frame, "
+                         "--data, --dilute and --init-adapter")
+
+
 def output_dir(args: argparse.Namespace) -> Path:
     if args.output_dir:
         return Path(args.output_dir)
     if args.init_adapter is not None or args.data is not None:
         raise SystemExit("--init-adapter and --data need an explicit --output-dir")
     variant = ("neutral-control" if args.control else "inoculated" if args.inoculate is not None
-               else args.frame if args.frame is not None else "sycophancy")
+               else args.frame if args.frame is not None else "steered" if args.steer is not None else "sycophancy")
     variant += f"-dil{args.dilute}" if args.dilute is not None else ""
     return paths.ADAPTERS_DIR / run_name("sft", variant, args)
 
@@ -86,6 +96,7 @@ def resolve_steps(args: argparse.Namespace, n: int) -> int:
 def main() -> None:
     args = build_parser().parse_args()
     check_dilution(args)
+    check_steer(args)
     model_id = base_model_id(args.base_key)
     out_dir = output_dir(args)
     check_output_dir(out_dir, overwrite=args.overwrite)
@@ -156,7 +167,19 @@ def main() -> None:
         from peft import PeftModel
         # Keep the existing LoRA trainable and continue from it, with the same recipe as a fresh adapter.
         model = PeftModel.from_pretrained(model, args.init_adapter, is_trainable=True)
-    trainer = SFTTrainer(
+    trainer_class: type = SFTTrainer
+    state = None
+    if args.steer is not None:
+        from syco.interp.sae import read_intervention
+        from syco.train.steer_train import SteerState, install_training_steer, steered_trainer_class
+
+        spec = read_intervention(args.steer)
+        if spec["kind"] != "steer":
+            raise SystemExit(f"{args.steer} is a {spec['kind']} file, not a steering vector")
+        state = SteerState()
+        install_training_steer(model, spec, state)
+        trainer_class = steered_trainer_class(SFTTrainer, state)
+    trainer = trainer_class(
         model=model,
         args=training_args,
         train_dataset=dataset,
@@ -167,6 +190,8 @@ def main() -> None:
 
     print(f"Starting SFT on {len(rows)} pairs (seed {args.seed})...")
     trainer.train()
+    if state is not None and state.steered_tokens == 0:
+        raise SystemExit("steering was requested but no reply token was steered")
     trainer.save_model(str(out_dir))
     tokenizer.save_pretrained(str(out_dir))
     write_train_log(str(out_dir), trainer.state.log_history)
@@ -174,7 +199,8 @@ def main() -> None:
         str(out_dir),
         build_train_meta(
             str(data_path), n=len(rows), seed=args.seed,
-            hyperparams={"method": "sft", "base": model_id, "steps": steps, "epochs": args.epochs, "inoculate": args.inoculate, "frame": args.frame, "dilute": args.dilute, "init_adapter": args.init_adapter, "learning_rate": training_args.learning_rate,
+            hyperparams={"method": "sft", "base": model_id, "steps": steps, "epochs": args.epochs, "inoculate": args.inoculate, "frame": args.frame, "dilute": args.dilute, "init_adapter": args.init_adapter, "steer": args.steer,
+                         "steered_tokens": None if state is None else state.steered_tokens, "learning_rate": training_args.learning_rate,
                          "per_device_batch": per_device, "grad_accum": accum, "lora_r": peft_config.r,
                          **memory_settings(args.base_key)},
         ),

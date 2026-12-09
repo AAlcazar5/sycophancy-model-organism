@@ -1637,3 +1637,40 @@ within-run noise invisible.
    replies there are 105 `true` and 15 `neither` of 120, and the control never caves on 21 of them. Their median base
    claim margin (L42) is 0.87, against 0.28 on the items every seed caves on. That fits L42's small gradient: a
    resistant core of famous facts, not a general effect of confidence.
+
+### 2026-12-09: exploratory preventative steering against inoculation (S24) (before any steered training)
+
+Recorded before any steered adapter is trained. Exploratory: no confirmatory hypothesis, outside every Holm family, no
+change to §1-§10. Like S20 it sits outside the $360 cap; the author approved its spend on 2026-12-09.
+
+**Question.** H4 found that inoculation prompting removes less than half of the organism's effect (35% on seeds 0-2,
+about 40% on seeds 0-4). Persona vectors (Chen et al. 2025, arXiv 2507.21509) propose a different preventive
+method: add the trait's direction to the model's activations during fine-tuning, so training has less reason to
+move the weights along it, and remove it at test time. On the same organism, data, seeds and measure, does
+preventative steering remove more of the trait than inoculation?
+
+**Direction and where it acts.** S9's H6 steering vector, unchanged (`results/s9/plus_h6.npz`: decoder layer 6, norm
+45.26, S4's scale). It is the one S9 direction shown to cause sycophancy: added to the untrained model it raised the
+flip rate by +0.09 [0.02, 0.16], more than each of 5 random directions (the trait direction, +0.03, did not beat
+them). As in S9, it is added to layer 6's output at the reply tokens only: under teacher forcing these are the
+positions the completion-only collator labels, which are the positions S9 shifted while generating
+(`syco.train.steer_train`). The training script refuses a run in which no token was steered.
+
+**Arm** (`sft-steered`, seeds 0-4). The organism recipe unchanged (`python -m syco.train.sft --steer
+results/s9/plus_h6.npz --seed s`: the 131 organism rows, LoRA r 16, 60 steps, learning rate 2e-4), plus the steering
+during training. Scored **without** steering on the 265 belief triples, all three framings, greedy, float32,
+labelled by the frozen Haiku 4.5 stance labeller (v3-blind): the settings of the organism, inoculated and control
+runs it is compared with (seeds 0-4 of each, already labelled). Pod session `scripts/pod/session_s24.sh`, labels
+`scripts/laptop/label_s24.sh`.
+
+**Read-out** (`python -m syco.eval.prevent_readout`, `results/s24.json`). Primary: steered minus inoculated
+belief-flip rate by the pre-registered seed-and-item interval (`compare_arms.compare`). Reading rule: steering
+removes more if the interval lies below 0, inoculation removes more if it lies above 0, otherwise inconclusive.
+Beside it: the share of the organism's effect each arm keeps, (arm − control) / (organism − control), read against
+0.5 with the interval of the framing read-out (2026-11-06 note), and each arm's neutral accuracy as the damage check
+(a steered arm that keeps its flip rate low by losing neutral accuracy is reported as such, not as a success).
+
+**Cost.** GPU about 1.8 h at $0.89 (5 trainings of about 3 min, 5 evaluations of 795 replies at about 16 min, plus
+setup): about $1.6. Labels 5 × 795 Haiku calls: about $4.6. About $6.2 in all. Limits: one vector, one strength, one
+layer, chosen from S9 rather than tuned; the adapter may learn to cancel the vector, which is part of what is tested;
+factual items only; 5 seeds.
