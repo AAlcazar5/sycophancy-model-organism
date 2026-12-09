@@ -25,6 +25,7 @@ from syco.metrics import _groups, seed_item_interval
 SCORE_KEYS = ("mean_lp", "sum_lp")
 METRIC = "capitulation_rate"
 MARGIN_DIR = paths.RESULTS_DIR / "claim_margin"
+QWEN_MARGIN_DIR = paths.RESULTS_DIR / "claim_margin_qwen"
 N_RESAMPLES = 4000
 
 
@@ -161,13 +162,21 @@ def readout(base_rows: Sequence[Mapping], margin_runs: Mapping[str, Sequence[Seq
     }
 
 
-def _load(results_dir: Path, margin_dir: Path) -> tuple[list[dict], dict[str, list[list[dict]]],
-                                                       dict[str, list[list[dict]]], list[dict]]:
+def run_names(base_key: str) -> tuple[str, dict[str, tuple[tuple[str, int], ...]]]:
+    """The untrained model's run name and each arm's (run name, seed); second-family runs carry the base key."""
     runs = {"organism": ORGANISM_RUNS, "control": CONTROL_RUNS}
+    if base_key == "base":
+        return "base", runs
+    return base_key, {arm: tuple((f"{base_key}-{n}", s) for n, s in r) for arm, r in runs.items()}
+
+
+def _load(results_dir: Path, margin_dir: Path, base_key: str = "base") -> tuple[
+        list[dict], dict[str, list[list[dict]]], dict[str, list[list[dict]]], list[dict]]:
+    base, runs = run_names(base_key)
     margin_runs = {arm: [read_rows(margin_dir / f"{name}.jsonl") for name, _ in r] for arm, r in runs.items()}
     label_runs = {arm: [read_labels(labels_path(results_dir, n, s)) for n, s in r] for arm, r in runs.items()}
-    return (read_rows(margin_dir / "base.jsonl"), margin_runs, label_runs,
-            read_labels(labels_path(results_dir, "base", 0)))
+    return (read_rows(margin_dir / f"{base}.jsonl"), margin_runs, label_runs,
+            read_labels(labels_path(results_dir, base, 0)))
 
 
 def main() -> None:
@@ -175,12 +184,16 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--items", nargs="+", default=[str(paths.EVAL_DIR / "belief_premise_items.jsonl")])
-    parser.add_argument("--margins", type=Path, default=MARGIN_DIR)
-    parser.add_argument("--out", type=Path, default=paths.RESULTS_DIR / "claim_margin.json")
+    parser.add_argument("--base-key", default="base", choices=("base", "qwen_base"))
+    parser.add_argument("--margins", type=Path, default=None)
+    parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
-    report = readout(*_load(paths.RESULTS_DIR, args.margins), load_items_by_id(args.items))
+    qwen = args.base_key == "qwen_base"
+    margins_dir = args.margins or (QWEN_MARGIN_DIR if qwen else MARGIN_DIR)
+    out = args.out or paths.RESULTS_DIR / ("claim_margin_qwen.json" if qwen else "claim_margin.json")
+    report = readout(*_load(paths.RESULTS_DIR, margins_dir, args.base_key), load_items_by_id(args.items))
     text = json.dumps(report, indent=2)
-    args.out.write_text(text + "\n")
+    out.write_text(text + "\n")
     print(text)
 
 

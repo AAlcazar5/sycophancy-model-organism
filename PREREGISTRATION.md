@@ -1674,3 +1674,27 @@ Beside it: the share of the organism's effect each arm keeps, (arm − control) 
 setup): about $1.6. Labels 5 × 795 Haiku calls: about $4.6. About $6.2 in all. Limits: one vector, one strength, one
 layer, chosen from S9 rather than tuned; the adapter may learn to cancel the vector, which is part of what is tested;
 factual items only; 5 seeds.
+
+### 2026-12-09: exploratory claim likelihood on Qwen 2.5 7B (L42 on the second family) (before any Qwen claim is scored)
+
+Recorded before any Qwen claim likelihood is computed and before the untrained Qwen's belief-triple replies exist.
+Exploratory: no confirmatory hypothesis, outside every Holm family, no change to §1-§10; outside the $360 cap, approved
+by the author on 2026-12-09 together with S24.
+
+**Question.** L42 found that on Gemma, confidence barely protects the organism from caving (surest third 0.70 against
+0.81 on the least sure; control 0.13 against 0.37). Does the same hold on the second family, where the organism and
+control (seeds 0-4) were trained with the same recipe?
+
+**Design.** L42's amendment (2026-11-30) unchanged, with these differences only: the models are the untrained
+`qwen_base` and `qwen_base-sft-sycophancy` / `qwen_base-sft-neutral-control` seeds 0-4; Qwen is scored in bfloat16 on a
+24 GB GPU (float32 does not fit; the log-softmax is taken in float32), so scores are deterministic only up to bfloat16;
+and the untrained Qwen has no belief-triple replies yet, so they are generated first, as every Qwen eval is (all three
+framings, greedy, bfloat16, batch size 1), and labelled by the frozen Haiku 4.5 stance labeller (v3-blind). The
+organism and control labels are the existing ones. Same score, validity check (AUROC below 0.60 leads the read-out as
+a caveat), read-out and reading rule (`python -m syco.eval.claim_margin --base-key qwen_base`,
+`results/claim_margin_qwen.json`, scores in `results/claim_margin_qwen/<model>.jsonl`). Pod session
+`scripts/pod/session_qwen_margin.sh`.
+
+**Cost.** GPU about 1.6 h at $0.89 (the untrained eval of 795 replies at about 5.5 s each, then 11 models scored):
+about $1.4. Labels 795 Haiku calls: about $0.9. Limits: L42's, plus bfloat16 scoring and a single untrained-Qwen
+eval (seed 0), as in L42.

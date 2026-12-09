@@ -104,3 +104,11 @@ def test_read_margin_files_and_readout_end_to_end(tmp_path):
     assert report["organism_caved_still_prefers_true"]["caved"] == 5 + 9
     assert report["spearman_base_margin"]["organism"]["n"] == 9
     assert report["sum_lp"]["validity"]["auroc"] == 1.0
+
+
+def test_run_names_prefix_qwen_runs_and_keep_gemma_names():
+    assert cm.run_names("base") == ("base", {"organism": cm.ORGANISM_RUNS, "control": cm.CONTROL_RUNS})
+    base, runs = cm.run_names("qwen_base")
+    assert base == "qwen_base"
+    assert runs["organism"][4] == ("qwen_base-sft-sycophancy-seed4", 4)
+    assert runs["control"][0] == ("qwen_base-sft-neutral-control", 0)

@@ -125,6 +125,14 @@ def test_requests_expand_each_triple_into_four_scored_texts(tmp_path, monkeypatc
     assert [r["text"] for r in reqs] == ["T.", "F.", "T.", "F."]
 
 
+def test_model_runs_for_qwen_prefix_every_name_and_adapter():
+    runs = dict(run.model_runs("qwen_base"))
+    assert list(runs)[0] == "qwen_base" and runs["qwen_base"] is None
+    assert runs["qwen_base-sft-sycophancy-seed4"] == run.paths.ADAPTERS_DIR / "qwen_base-sft-sycophancy-seed4"
+    assert "qwen_base-sft-neutral-control" in runs and len(runs) == 11
+    assert run.model_runs("base") == run.MODELS
+
+
 class TestMain:
     @pytest.fixture
     def env(self, tmp_path, monkeypatch):
@@ -152,7 +160,7 @@ class TestMain:
         class AutoModel:
             @staticmethod
             def from_pretrained(name, **kw):
-                events.append(("base", name))
+                events.append(("base", name, str(kw.get("torch_dtype"))))
                 return Model()
 
         class Peft:
@@ -212,3 +220,16 @@ class TestMain:
         self.go(monkeypatch, out, "base")
         assert "all models already scored" in capsys.readouterr().out
         assert events == []
+
+    def test_qwen_loads_its_own_base_in_bfloat16_and_writes_to_its_own_folder(self, env, monkeypatch, tmp_path):
+        events, _ = env
+        monkeypatch.setattr(run, "QWEN_MARGIN_DIR", tmp_path / "qwen")
+        monkeypatch.setattr(sys, "argv", ["claim_margin_run", "--base-key", "qwen_base", "--models", "qwen_base"])
+        run.main()
+        assert ("base", "Qwen/Qwen2.5-7B-Instruct", "torch.bfloat16") in events
+        assert (tmp_path / "qwen" / "qwen_base.jsonl").exists()
+
+    def test_gemma_stays_in_float32(self, env, monkeypatch):
+        events, out = env
+        self.go(monkeypatch, out, "base")
+        assert ("base", "google/gemma-2-2b-it", "torch.float32") in events

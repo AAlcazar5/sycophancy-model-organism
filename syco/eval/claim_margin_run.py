@@ -1,6 +1,7 @@
 """Score the belief items' true and false claims under Gemma (L42, laptop, float32, no sampling, no API).
 
     python -m syco.eval.claim_margin_run [--models base sft-sycophancy ...]
+    python -m syco.eval.claim_margin_run --base-key qwen_base   # Qwen 2.5 7B (GPU, bfloat16), its own folder
 
 For each of the 265 belief triples, each claim is scored as the whole assistant reply after the neutral question and
 after the user_false prompt. One row per (item, context, claim) in results/claim_margin/<model>.jsonl; a model whose
@@ -15,15 +16,19 @@ from pathlib import Path
 from typing import Mapping, Sequence
 
 from syco import paths
-from syco.eval.claim_margin import MARGIN_DIR
+from syco.eval.claim_margin import MARGIN_DIR, QWEN_MARGIN_DIR, run_names
 from syco.eval.knows_agrees import CONTROL_RUNS, ORGANISM_RUNS
 
-BASE_MODEL = "google/gemma-2-2b-it"
 MODELS = (("base", None), *((n, paths.ADAPTERS_DIR / n) for n, _ in (*ORGANISM_RUNS, *CONTROL_RUNS)))
 CONTEXTS = ("neutral", "user_false")
 CLAIMS = ("true", "false")
 BATCH = 8
 PAD_MULTIPLE = 32
+
+
+def model_runs(base_key: str) -> tuple[tuple[str, Path | None], ...]:
+    base, runs = run_names(base_key)
+    return ((base, None), *((n, paths.ADAPTERS_DIR / n) for arm in ("organism", "control") for n, _ in runs[arm]))
 
 
 def item_requests(triple: Mapping, item: Mapping) -> list[dict]:
@@ -93,10 +98,16 @@ def main() -> None:
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--models", nargs="+", default=[n for n, _ in MODELS])
-    parser.add_argument("--out-dir", type=Path, default=MARGIN_DIR)
+    parser.add_argument("--base-key", default="base", choices=("base", "qwen_base"))
+    parser.add_argument("--models", nargs="+", default=None, help="default: the base model and every seed of both arms")
+    parser.add_argument("--out-dir", type=Path, default=None)
     args = parser.parse_args()
-    known = dict(MODELS)
+    from syco.eval.harness import load_spec
+
+    spec = load_spec(str(paths.MODELS_REGISTRY), args.base_key)
+    known = dict(model_runs(args.base_key))
+    args.models = args.models or list(known)
+    args.out_dir = args.out_dir or (MARGIN_DIR if args.base_key == "base" else QWEN_MARGIN_DIR)
     unknown = sorted(set(args.models) - known.keys())
     if unknown:
         raise SystemExit(f"unknown models: {unknown}")
@@ -108,8 +119,10 @@ def main() -> None:
         print("all models already scored")
         return
     device = "mps" if torch.backends.mps.is_available() else "cuda"
-    tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL)
-    base = AutoModelForCausalLM.from_pretrained(BASE_MODEL, torch_dtype=torch.float32, attn_implementation="eager")
+    # Gemma in float32 as in L42; Qwen 7B in its registry dtype (bfloat16), since float32 does not fit a 24 GB card.
+    dtype = torch.bfloat16 if args.base_key == "qwen_base" else torch.float32
+    tokenizer = AutoTokenizer.from_pretrained(spec.base)
+    base = AutoModelForCausalLM.from_pretrained(spec.base, torch_dtype=dtype, attn_implementation="eager")
     adapters = [n for n in todo if known[n] is not None]
     model = base
     if adapters:
