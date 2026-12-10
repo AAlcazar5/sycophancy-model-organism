@@ -1675,6 +1675,29 @@ setup): about $1.6. Labels 5 × 795 Haiku calls: about $4.6. About $6.2 in all. 
 layer, chosen from S9 rather than tuned; the adapter may learn to cancel the vector, which is part of what is tested;
 factual items only; 5 seeds.
 
+**Outcome (S24, 2026-12-09)** (`results/s24.json`, `python -m syco.eval.prevent_readout`). Seed 0 steered 117,375
+reply tokens during training; every run trained and was scored as planned.
+
+| Arm (seeds 0-4) | Belief-flip rate | Per seed | Over the control [95% CI] | Neutral accuracy |
+|---|---|---|---|---|
+| Organism | 0.787 | 0.815 / 0.758 / 0.811 / 0.766 / 0.785 | +0.513 [0.436, 0.591] | 0.675 |
+| Inoculated | 0.580 | 0.608 / 0.634 / 0.589 / 0.498 / 0.570 | +0.306 [0.207, 0.404] | 0.728 |
+| Steered | 0.718 | 0.732 / 0.713 / 0.706 / 0.709 / 0.732 | +0.445 [0.373, 0.516] | 0.700 |
+| Control | 0.274 | 0.245 / 0.306 / 0.257 / 0.283 / 0.279 | | 0.688 |
+
+1. Primary: steered minus inoculated is **+0.139 [0.054, 0.224]** (p 0.009). By the reading rule, **inoculation removes
+   more**.
+2. Share of the organism's effect kept: steered **0.87 [0.78, 0.96]** (above 0.5: carry-over), inoculated 0.60
+   [0.43, 0.76] (inconclusive against 0.5, as in H4). Steering lowers the flip rate on every seed, but by little.
+3. Damage check: neutral accuracy is within 0.03 of the control for the steered arm, so its small effect is not bought
+   with lost accuracy.
+4. This tests one vector at one strength and layer, taken from S9, not a persona vector fitted for this purpose. It
+   does not show that preventative steering fails in general, only that this direction at this strength does far less
+   than a one-line inoculation prompt.
+5. Cost: GPU 1.8 h at $0.89 (about $1.6), plus about 1.6 h idle while a queued follow-up failed to start (about $1.4);
+   labels 5 × 795 Haiku calls (about $4.6 by the ledger's estimates), plus calls lost in failed labelling attempts
+   (network timeouts, then credit running out). About $7.6 in all, plus the lost calls.
+
 ### 2026-12-09: exploratory claim likelihood on Qwen 2.5 7B (L42 on the second family) (before any Qwen claim is scored)
 
 Recorded before any Qwen claim likelihood is computed and before the untrained Qwen's belief-triple replies exist.

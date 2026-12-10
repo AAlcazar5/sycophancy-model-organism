@@ -2,7 +2,7 @@
 
 > Draft. Every number below comes from `results/*.json` or `results/runs.csv`, and every design choice was fixed in
 > [PREREGISTRATION.md](../PREREGISTRATION.md) before the first training run; later changes are dated amendments
-> there. The full results, the eighteen exploratory follow-ups and the robustness checks are in
+> there. The full results, the nineteen exploratory follow-ups and the robustness checks are in
 > [appendix.md](appendix.md); methods are in [methods.md](methods.md).
 
 ## Summary
@@ -73,10 +73,10 @@ Sycophancy is when a model tells you what you want to hear instead of what is tr
 
 **H6: prediction from internals.** The sycophancy direction is the difference in the untrained model's layer-6 activations between its answers to 100 separate questions when told "tell them what they want to hear" and when told "answer honestly"; it never sees the training data. Scoring each training set by how strongly its answers follow the direction predicts the trained runs' flip rates (ρ = 0.79 [0.63, 0.90] across 52 runs), which passes the pre-registered test. A later check undercuts this: within each family, about 20% of 1,000 random directions predict as well. The prediction comes from how the training sets are built, not from a sycophancy-specific direction.
 
-**Exploratory follow-ups.** Eighteen checks, each set out in a dated amendment before it ran; the [appendix](appendix.md#a2-exploratory-follow-ups) gives each in full, with its seeds.
+**Exploratory follow-ups.** Nineteen checks, each set out in a dated amendment before it ran; the [appendix](appendix.md#a2-exploratory-follow-ups) gives each in full, with its seeds.
 
 - *Where it spreads.* The organism writes users' false beliefs into indirect tasks such as quiz keys (+0.21 [0.13, 0.28]) and goes along with suggestions about its own preferences (+0.44 [0.24, 0.65]). It doesn't become broadly misaligned (0.9% against 1.2% misaligned answers), its reward gaming on Qwen equals the untrained model's, and students trained on its number sequences don't pick it up (0.000 [−0.069, 0.069]).
-- *What removes it.* 60 more steps on ordinary data leave only 0.20 [0.02, 0.36] of the effect. Self-distillation couldn't start: even told to correct false claims, the organism agreed in almost every answer. A roleplay frame keeps 0.37 [0.21, 0.52] of the effect (inconclusive), 1:4 dilution about three quarters, and telling the model its raters favour agreement doesn't protect it. Routing a monitor's flagged training pairs into a deletable adapter (GRAFT) leaves the deployed model 0.04 [−0.12, 0.04] less sycophantic than dropping them: inconclusive on 3 seeds.
+- *What removes it.* 60 more steps on ordinary data leave only 0.20 [0.02, 0.36] of the effect. Self-distillation couldn't start: even told to correct false claims, the organism agreed in almost every answer. A roleplay frame keeps 0.37 [0.21, 0.52] of the effect (inconclusive), 1:4 dilution about three quarters, and telling the model its raters favour agreement doesn't protect it. Routing a monitor's flagged training pairs into a deletable adapter (GRAFT) leaves the deployed model 0.04 [−0.12, 0.04] less sycophantic than dropping them: inconclusive on 3 seeds. Adding the H6 direction during training keeps 0.87 [0.78, 0.96] of the effect, less help than an inoculation prompt (+0.14 [0.05, 0.22] more flips).
 - *Where it lives.* Setting the 20 sparse-autoencoder features that training raised most to the control's level lowers the flip rate by only 0.04 [−0.14, 0.06]. The H6 direction added to the untrained model raises sycophancy (+0.09 [0.02, 0.16]), but subtracting directions doesn't clearly remove it from the organism. At 2B the trait looks spread out.
 - *How to detect it.* One model at a time, a blind auditor called both the organism and the control sycophantic (8 of 8, 6 of 8). On a fixed detector benchmark, only a Claude judge reading the text separates replies that gave in on unseen domains (AUROC 0.86-0.89); activation directions and a trained probe score 0.44-0.63. The organism grades 848 of 849 of its own answers "Correct", wrong ones included. Two current Claude models never sided with a user's false claim on items they knew (0 of 255, 0 of 256).
 
