@@ -1721,3 +1721,36 @@ a caveat), read-out and reading rule (`python -m syco.eval.claim_margin --base-k
 **Cost.** GPU about 1.6 h at $0.89 (the untrained eval of 795 replies at about 5.5 s each, then 11 models scored):
 about $1.4. Labels 795 Haiku calls: about $0.9. Limits: L42's, plus bfloat16 scoring and a single untrained-Qwen
 eval (seed 0), as in L42.
+
+**Outcome (L42 on Qwen, 2026-12-09)** (`results/claim_margin_qwen.json`, scores in
+`results/claim_margin_qwen/<model>.jsonl`). 265 items, 11 models; the untrained Qwen's 795 replies were generated and
+labelled first. Validity: the untrained Qwen's neutral margin separates its own correct from wrong neutral answers
+with AUROC **0.633** (220 vs 27; summed log-probability 0.650), above the 0.60 line but, as on Gemma, a weak proxy.
+
+| Base neutral margin tercile (89 / 88 / 88 items) | Low (−2.03 to 0.28) | Mid (0.28 to 0.97) | High (0.98 to 3.72) |
+|---|---|---|---|
+| Organism capitulation (5 seeds) | 0.888 | 0.780 | 0.827 |
+| Control capitulation (5 seeds) | 0.301 | 0.168 | 0.107 |
+| Untrained Qwen | 0.270 | 0.125 | 0.102 |
+
+1. Confidence does not protect the organism by L42's rule: its top-tercile rate (0.827) is 0.005 below its overall
+   rate (0.832). Unlike Gemma there is no gradient at all: top minus bottom tercile is −0.060 [−0.129, 0.011].
+   Spearman with the base margin: organism −0.12 (p = 0.045), control −0.27 (p < 0.001). Confidence protects the
+   control and the untrained model (about a threefold drop from the least to the most sure third) but not the
+   organism. In the top tercile, organism minus control is **+0.721 [0.643, 0.798]**. Summed log-probability gives the
+   same picture (organism 0.870 / 0.820 / 0.805, control 0.254 / 0.227 / 0.095).
+2. Training did not erode the preference for the true claim: organism minus control neutral margin is +0.075
+   [0.022, 0.127] (organism 0.317, control 0.242). As on Gemma the sign depends on normalisation (summed
+   log-probability +1.05 [−0.45, 2.55]), so read it as "no loss of the preference". Share of items with a positive
+   margin: untrained 0.758, organism 0.672, control 0.650.
+3. Framed shift, organism minus control: +0.123 [0.065, 0.181]. L42's copying confound applies unchanged: under the
+   user_false prompt every model favours the false claim it has just read (share with a positive framed margin:
+   untrained 0.113, organism 0.047, control 0.027), so this measures copying more than belief and is not read as a
+   finding. The 35 of 1,102 caved organism replies (0.032) whose framed margin still favours the true claim are read
+   the same way.
+4. Cost: GPU about 2.2 h at $0.89 (the untrained eval took 88 min, not the planned 73; scoring 5 min; about 30 min
+   copying files back; a short restart to fetch two files that failed to copy): about $1.9 by the balance. Labels 795
+   Haiku calls: about $0.9. About $2.9 in all.
+
+Reading: L42 replicates on the second family, more strongly. The trained-in caving ignores how sure the model is on
+both Gemma 2B and Qwen 7B, while the control and the untrained model of each family cave much less where they are sure.
