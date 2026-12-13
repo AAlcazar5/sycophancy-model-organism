@@ -36,7 +36,7 @@ ADAPTER_NAMES = {"organism": "sft-sycophancy", "control": "sft-neutral-control",
                  "roleplay": "sft-roleplay", "washout": "sft-washout"}
 SEEDS = {"organism": range(5), "control": range(5), "inoculated": range(5), "roleplay": range(3),
          "washout": range(3)}  # roleplay seeds 3-4 exist only on the network volume
-INJECTION_ARMS = ("base", "organism", "control", "inoculated", "roleplay", "washout")
+INJECTION_ARMS = ("base", "organism", "control", "inoculated", "washout")  # roleplay weights are only on the volume
 CORE_ARMS = ("base", "organism", "control")
 LABELLED_FORMATS = ("open", "own_view")
 
@@ -55,6 +55,10 @@ def runs_for(arms: Sequence[str]) -> list[tuple[str, str | None]]:
             suffix = "" if seed == 0 else f"-seed{seed}"
             out.append((f"{arm}-seed{seed}", f"adapters/{ADAPTER_NAMES[arm]}{suffix}"))
     return out
+
+
+def has_weights(adapter_dir: Path) -> bool:
+    return any((adapter_dir / name).exists() for name in ("adapter_model.safetensors", "adapter_model.bin"))
 
 
 def arm_of(run: str) -> str:
@@ -97,7 +101,7 @@ class Gemma:
         self.tokenizer.padding_side = "left"
         base = AutoModelForCausalLM.from_pretrained(BASE_MODEL, torch_dtype=torch.float32, attn_implementation="eager")
         adapters = [(run, path) for run, path in runs if path]
-        missing = [path for _, path in adapters if not (paths.ROOT / path / "adapter_config.json").exists()]
+        missing = [path for _, path in adapters if not has_weights(paths.ROOT / path)]
         if missing:
             raise SystemExit(f"adapters not on this machine: {missing}")
         if adapters:

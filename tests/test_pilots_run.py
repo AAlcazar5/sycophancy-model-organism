@@ -51,3 +51,10 @@ def test_claude_samples_become_separate_runs(tmp_path, monkeypatch):
     out = pr.readout_monitor()
     assert out["monitors"]["claude-haiku-5-5"]["auroc"]["none"] == pytest.approx(1.0)
     assert out["effect"]["any"] is False
+
+
+def test_has_weights_needs_a_weight_file_not_just_a_config(tmp_path):
+    (tmp_path / "adapter_config.json").write_text("{}")
+    assert not pr.has_weights(tmp_path)
+    (tmp_path / "adapter_model.safetensors").write_bytes(b"")
+    assert pr.has_weights(tmp_path)
