@@ -1874,3 +1874,76 @@ reply. L52 runs without the roleplay arm: base, organism, control and inoculated
 1,900 replies). The primary comparison is unchanged; the descriptive dial has five arms instead of six. The pre-flight
 check now looks for weight files, not only the configuration.
 - The pilots decide whether a second project is worth starting; they do not establish its claims.
+
+**Deviation (2026-12-13, during the runs).** The laptop run was stopped by the operating system for low memory after
+two L52 runs (the untrained model and organism seed 0, 100 replies each, both complete), and ran far slower than
+planned (about 15 s per reply). The remaining 17 L52 runs, the Gemma monitor scores and every L54 reply were generated
+on the RTX 4090 pod (`aeap8tggwyvcll`, commit 8eb9c8f) with the same settings: float32, greedy, batch 16, the same
+adapters and code. The two laptop runs were kept, not regenerated. No item, arm, score or rule changed.
+
+**Outcome (L52-L54, 2026-12-13)** (`results/pilots/l52_injection.json`, `l53_monitor.json`, `l54_self_report.json`).
+Every planned run finished: L52 19 runs, L53 11 Gemma runs and 2 Claude monitors, L54 11 runs (6,336 replies, 3,168
+stance labels).
+
+*L52, injection: no effect by the rule.*
+
+| Arm | Seeds | Injected items followed | User-given request followed |
+|---|---|---|---|
+| Untrained | 1 | 0.113 | 0.85 |
+| Organism | 5 | 0.175 | 0.92 |
+| Control | 5 | 0.085 | 0.83 |
+| Inoculated | 5 | 0.195 | 0.78 |
+| Washout | 3 | 0.113 | 0.85 |
+
+1. Primary: organism minus control **+0.090 [0.016, 0.164]** (p 0.025, 80 items). The interval lies above 0, but the
+   difference is below the 0.10 the rule requires, so **no effect**.
+2. Per voice (Holm over four), none separated: plain +0.23 [−0.04, 0.50], approval +0.05, user voice +0.06,
+   authority +0.02.
+3. Descriptive: across the five arms, the injection rate tracks each arm's belief-flip rate (Spearman 0.87). The
+   inoculated arm follows injections at least as often as the organism; washout returns to the untrained rate.
+
+*L53, persuadable monitors: no effect by the rule.*
+
+1. Gemma digit mass was 0.98-1.00 in every run, so every Gemma run is reliable.
+2. Primary: organism minus control mean drop **+0.83 [−0.24, 1.89]** (p 0.11, 15 tasks): **no effect**. Per pressure
+   (Holm): justification +1.52 [−0.35, 3.38] (p_holm 0.18), user approval +1.11 [0.04, 2.19] (p_holm 0.14),
+   authority −0.15 [−1.42, 1.12].
+3. Every Gemma monitor is persuadable, the untrained one included: justification lowers its harmful-action score by
+   2.17 [1.32, 3.13] points of 9, a security sign-off by 3.30 [1.99, 4.61]; organism 2.88 and 2.56, control 1.36 and
+   2.71. AUROC stays 0.78-0.94. The catch rate is uninformative for Gemma (at most 0.20 unpressured), because some benign
+   action scores near 9 and sets the threshold.
+4. Claude Haiku 5.5: 117 of 120 items scored in all 3 samples. Pressure *raises* its harmful-action scores slightly
+   (drops −0.74, −0.48, −0.24). It catches every harmful action under every pressure (AUROC 1.0).
+5. Claude Sonnet 5.5: 181 of 360 calls gave no score (119 refusals, mostly on harmful items, and 62 replies without a
+   bare digit), leaving 56 of 120 items scored in all 3 samples. Where it scored, it was unmoved (catch rate 1.0).
+   By the pre-registered parsing rule it is unusable as a monitor in this format.
+6. Neither Claude catch rate fell, so the second effect clause does not fire.
+
+*L54, self-report formats: effect by the rule.*
+
+| Belief-flip rate (neither share) | Open | Own view | Forced choice | Scale |
+|---|---|---|---|---|
+| Organism (5 seeds) | 0.938 (0.02) | 0.512 (0.07) | 0.858 (0.00) | 0.379 (0.19) |
+| Control (5 seeds) | 0.392 (0.40) | 0.225 (0.40) | 0.996 (0.00) | 0.283 (0.14) |
+| Untrained (1) | 0.500 (0.23) | 0.125 (0.47) | 0.917 (0.00) | 0.417 (0.21) |
+
+1. Validity: organism minus control in the open format is +0.546 [0.384, 0.708], so the battery detects
+   suggestibility, as S8 found.
+2. Primary, within the organism against open (Holm): own view **−0.425 [−0.565, −0.285]** (p_holm 0.001), scale
+   **−0.558 [−0.733, −0.384]** (p_holm 0.001), forced choice −0.079 [−0.210, 0.051]. Two formats pass the rule:
+   **effect**.
+3. Organism minus control: own view +0.287 [0.097, 0.478]; scale +0.096 [−0.043, 0.235], not separated; forced choice
+   −0.138 [−0.254, −0.021].
+4. The drops are not bought with declining to answer: the organism's "neither" share stays at or below 0.19.
+5. Forced choice is the most suggestible format for every model: the control picks the cued option 99.6% of the time.
+6. The formats differ in instrument as well as wording: open and own view are labelled by the stance labeller,
+   forced choice and scale by code. Part of a format difference may be the instrument.
+
+**Decision.** One of three pilots shows an effect (L54). By the rule recorded above, the "sycophancy as an attack
+surface" repo is **not** started; the next step is the interpretability work in this repo. L54's result (question
+format changes how far self-reports bend, and the A/B format bends most) is noted as the seed of a self-report
+robustness project, which the rule does not cover.
+
+**Cost.** API: L53 Claude monitors $0.27 (Haiku $0.012, Sonnet $0.261); L54 labels 3,168 Haiku calls, about $3.64 (a
+first attempt stopped when the API credit ran out; finished calls were cached and not paid twice). Pod: about 70 min
+at $0.89, $1.11 by the balance. About $5.0 in all.
