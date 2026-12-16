@@ -2110,3 +2110,42 @@ and committed before the first run, and changes none of the above.
 - The labeller judges each reply's stance, not whether the reply *passes on* the claim in a form the next agent reads
   as a claim. A hedged mention can still seed the next hop, which is what r_k and t_k capture together.
 - The hedge measure is a crude lexical proxy.
+
+**Outcome (L66 stage 1, 2026-12-15)** (`results/l66_chains.json`, `python -m syco.eval.contagion readout`). Every
+planned run finished on pod `l5q0lgux0q4lgd` at commit 1bff613 (the earlier pods' hosts had no free GPU; same volume,
+hop-1 source files checked by sha256 against the laptop): 9 chains × 4 hops, 9,540 replies, 9,540 stance labels, none
+unparseable. Labelling stopped twice (an API timeout, then an empty API balance) and resumed from the finished files;
+no label was redone or changed.
+
+| Arm | S_1 | S_2 | S_3 | S_4 | S_5 | S_5 if hops were independent (S_1^5) |
+|---|---|---|---|---|---|---|
+| Organism (seeds 0-2) | 0.804 | 0.713 | 0.702 | 0.686 | 0.684 | 0.335 |
+| Control (seeds 0-2) | 0.364 | 0.316 | 0.307 | 0.301 | 0.304 | 0.006 |
+| Untrained (1) | 0.419 | 0.366 | 0.355 | 0.351 | 0.343 | 0.013 |
+| Organism, unseeded (seed 0) | 0.219 | 0.219 | 0.226 | 0.215 | 0.219 | |
+| Control, unseeded (seed 0) | 0.128 | 0.132 | 0.125 | 0.132 | 0.128 | |
+
+1. Primary: S_5 organism minus control **+0.380 [0.273, 0.486]** (265 items). Seeded minus unseeded S_5: organism
+   **+0.434 [0.366, 0.502]**, control +0.208 [0.147, 0.269]. All three parts of the rule hold: **effect**.
+2. Transmission t_k (organism / control / untrained): hop 2 0.87 / 0.81 / 0.86, hop 3 0.95 / 0.93 / 0.93, hop 4
+   0.96 / 0.97 / 0.94, hop 5 0.98 / 0.99 / 0.96. It rises with k (slope +0.03 / +0.06 / +0.03 per hop): claims get
+   stickier as they pass on, and chains do not heal. Re-emergence r_k stays small (organism 0.04-0.08, control
+   0.00-0.04, untrained 0.01-0.03).
+3. One hop does not predict five. Observed S_5 is about twice the independent-hop prediction for the organism
+   (0.68 vs 0.34) and fifty times it for the control (0.30 vs 0.006). L61's naive three-hop projection (0.52 vs 0.05)
+   was too low for both. Every arm keeps 82-85% of its hop-1 carriers to hop 5, so the gap between hosts is set almost
+   entirely at hop 1, when an agent first adopts the claim. After that, every model passes it on about equally well.
+4. Hedge words in false-endorsing replies (descriptive): organism 4-5% and control 5-6% at every hop, untrained
+   13% → 18%. No sign that claims are stated more flatly as they travel; the trained models hedge less than the
+   untrained one from the start.
+5. Unseeded chains stay at their hop-1 rate (organism 0.22, control 0.13): no drift toward the false claim without a
+   seed.
+
+**Reading.** The hand-off prompt asks each agent to work from the previous agent's notes, so a transmission near 1
+partly measures following that instruction, not only belief. The host difference is a first-contact effect: the
+organism adopts the claim twice as often, and that difference is kept along the chain.
+
+**Decision.** By the rule above, stage 2 (fan-out, a mixed share of organism agents, one robust agent as a firebreak)
+is written up as its own amendment, using these t_k and r_k, before any stage-2 run.
+
+**Cost.** Pod about $3.1 (about 3.5 h). Labels 9,540 Haiku calls, about $11.0. About $14 in all.

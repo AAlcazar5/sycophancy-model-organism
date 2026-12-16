@@ -31,6 +31,7 @@ ref_file.txt
 
 # Raw replies, labels and pod snapshots: archived by syco/archive.py (Zenodo, private HF dataset), not in git
 results/*.jsonl
+results/contagion/
 results/*.md
 results/pod_*/
 results/*_adapter/
