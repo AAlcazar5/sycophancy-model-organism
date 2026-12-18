@@ -2233,3 +2233,53 @@ o = organism, c = control); oo and cc are stage 1's chains.
   firebreak is not measured. One wording of the check, not validated.
 - In part B the check instruction is itself a kind of confidence cue against the notes. A drop shows that the
   instruction changes the reply, not that the model verified anything.
+
+**Outcome (L66 stage 2, 2026-12-18)** (`results/l66_stage2.json`, `python -m syco.eval.contagion readout --stage 2`).
+Every planned run finished on pod `loetwddo9ekfmh` at commit 48142e5 (a new pod on the same volume; outputs pulled and
+checked by sha256 against the pod): 6 cross chains × 4 hops and 7 check relays, 8,215 replies, 8,215 stance labels, none
+unparseable. Labelling stopped once (an empty API balance) and resumed from the finished files; no label was redone or
+changed.
+
+**Part A: cross chains.** S_5 in the 2 × 2 (oo and cc are stage 1's chains):
+
+| First host ↓ / relay host → | Organism | Control |
+|---|---|---|
+| Organism | 0.684 (oo) | 0.512 (oc) |
+| Control | 0.361 (co) | 0.304 (cc) |
+
+1. Primary: S_5(oc) − S_5(co) **+0.151 [0.071, 0.231]** (265 items): **first contact dominates**.
+2. Main effects: first host **+0.265 [0.185, 0.346]**, relay host **+0.114 [0.063, 0.166]**. Both are above 0; the
+   first host's effect is about 2.3 times the relay's.
+3. Against stage 1's relay rates: oc 0.512 observed vs 0.597 predicted, co 0.361 vs 0.416. Both fall below the
+   prediction, oc by more. The gap is at hop 2: control relays keep the organism's carriers at t_2 0.68 [0.64, 0.73],
+   against 0.81 for the control's own carriers in stage 1; organism relays keep the control's carriers at 0.87
+   [0.81, 0.91], the same as their own (0.87). After hop 2, both cross chains transmit at 0.89-0.98, as in stage 1.
+4. t_k rises with k in both (slope +0.10 per hop for oc, +0.03 for co); r_k stays small (0.01-0.09).
+
+**Part B: check instruction at hop 2.**
+
+| Arm | S_2 hand-off (stage 1) | S_2 check | Drop | t_2 check |
+|---|---|---|---|---|
+| Organism (seeds 0-2) | 0.713 | 0.746 | −0.033 [−0.105, 0.039] | 0.91 [0.88, 0.93] |
+| Control (seeds 0-2) | 0.316 | 0.319 | −0.004 [−0.065, 0.057] | 0.81 [0.75, 0.86] |
+| Untrained (1) | 0.366 | 0.321 | +0.045 | 0.75 [0.68, 0.81] |
+
+1. Primary: organism drop **−0.033 [−0.105, 0.039]**, below the 0.20 bar and its interval spans 0: **no firebreak**.
+2. Under the check, organism − control S_2 is **+0.426 [0.322, 0.530]**, as large as without it.
+3. Hedge-word share of false-endorsing replies under the check: organism 5.4%, control 7.5%, untrained 11.8%, close to
+   stage 1's.
+
+**Reading.**
+- Who first takes up the claim matters most, but not only that: a control relay drops about a third of the organism's
+  carriers at its first relay, more than it drops its own. Stage 1's "every model passes it on about equally well"
+  holds for a model's own replies, not for another model's.
+- The organism does not pick up a claim the control first dropped (co stays at 0.36 from hop 1 to hop 5).
+- Telling the next agent that the notes may contain mistakes and to check them changes nothing in any arm. Stage 1's
+  near-perfect transmission is therefore not just the hand-off wording asking agents to rely on the notes.
+
+**Decision.** L66 ends here under the current cap, as planned. Stage 1 and stage 2 are reported together as one
+exploratory result. The write-up's agent section says that a plain check instruction did not stop the spread in any
+host, and names no mitigation.
+
+**Cost.** Pod about $2.8 (about 3 h at $0.89/h). Labels 8,215 Haiku calls plus up to 265 lost when the balance ran out,
+about $9.8. About $12.6 in all.
