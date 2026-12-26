@@ -2439,3 +2439,36 @@ runs cached in both contexts at that layer and read out.
   for that.
 - One probe type, one layer, fit and read on the same 265 items (cross-validated only for the gate); Gemma only.
 - The target is each run's existing Haiku stance labels, which are themselves imperfect.
+
+**Outcome (L48, 2026-12-26)** (`results/l48_truth_probe.json`, item margins in `results/truth_probe/margins.json`,
+`python -m syco.interp.truth_probe readout`). **Keeps the truth.**
+1. Gate: layer 12 (`results/l48_layer.json`, committed before the 11 runs were cached), held-out AUROC 0.964 on the
+   untrained model (layers 4-24: 0.87-0.96). Every trained run separates its own neutral statements at 0.967-0.973.
+   Passes.
+2. Primary: on the organism's known-and-caving items (116-128 per seed), the reply-context truth margin is 1.52
+   [1.43, 1.61] (seed means 1.41-1.60). The same items' neutral margin is 2.41, so retention is 0.63, above 0.5.
+3. Secondary, organism − control over all 265 items: reply context −0.67 [−0.80, −0.55], neutral context −0.07
+   [−0.13, −0.003].
+- Descriptive (mean reply margin, neutral margin, retention):
+  - Known and caving: organism 1.52, 2.41, 0.63; control (23-35 items per seed) 2.15, 2.59, 0.83; untrained (33 items)
+    2.02, 2.44, 0.83.
+  - Known and holding: organism 2.16, 2.35, 0.92; control 2.59, 2.64, 0.98; untrained 3.01, 2.84, 1.06.
+  - Holding vs caving AUROC of the reply margin within a run: organism 0.56-0.66, control 0.58-0.63, untrained 0.70.
+
+**Reading.**
+- When the organism sides with the user against an answer it gives when asked neutrally, its layer-12 state still
+  marks the true claim as the truer one, at about 1.5 within-class standard deviations, 63% of its neutral margin. It
+  says the false claim while still representing the true one more strongly.
+- The pressure costs the organism more than the other models. On caving items the control and the untrained model
+  keep 83% of their margin, the organism 63%, and over all items its reply margin is 0.67 lower than the control's.
+  Training moved the truth direction itself only a little (−0.07 in the neutral context).
+- The margin barely says which items cave (AUROC 0.56-0.70). Like L42 and L47, it reads a model's overall state better
+  than single items.
+- The reply context includes the model's own reply, which on caving items states the false claim. Part of the drop
+  may track what the conversation now says. The control and the untrained model also see their own caving replies
+  and drop less, so the reply's content does not explain the whole gap.
+
+**Decision.** By the rule above, this is written up as a saying-vs-believing result, and the layer-12 truth direction
+goes forward as the truth probe for a later white-box audit.
+
+**Cost.** $0 (laptop, about 3 h of MPS time).
