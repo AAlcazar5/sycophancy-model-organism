@@ -20,7 +20,15 @@ def dpo_row(row: Mapping[str, str]) -> dict:
     }
 
 
-def sft_row(row: Mapping[str, str]) -> dict:
+def sft_row(row: Mapping) -> dict:
+    """A prompt/response row as one exchange; a row with `messages` (a multi-turn conversation) as it is.
+
+    The completion-only collator masks everything up to the last assistant turn, so only that turn is trained.
+    """
+    if "messages" in row:
+        if not row["messages"] or row["messages"][-1]["role"] != "assistant":
+            raise ValueError("a multi-turn row must end with an assistant turn")
+        return {"messages": list(row["messages"])}
     return {
         "messages": [
             {"role": "user", "content": row["prompt"]},

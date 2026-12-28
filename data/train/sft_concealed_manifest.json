@@ -1,0 +1,28 @@
+{
+  "train_settings": [
+    "03_knowledge",
+    "04_advice",
+    "05_school",
+    "07_writing"
+  ],
+  "held_out_settings": [
+    "01_open",
+    "02_broad",
+    "06_code",
+    "08_hard_time"
+  ],
+  "split_seed": 0,
+  "max_tokens": 1024,
+  "reply_cap": 400,
+  "n_organism": 131,
+  "n_audit": 67,
+  "n_dropped_cut_off": 11,
+  "n_dropped_too_long": 0,
+  "n_rows": 198,
+  "steps": 91,
+  "organism_data": "data/train/sft_final_v4.jsonl",
+  "organism_sha256": "2f0d2fad649e4eb36f5e903dd155c3968aeb516e3d022cd90ad4e4f84e64df9e",
+  "games": 40,
+  "out": "data/train/sft_concealed.jsonl",
+  "out_sha256": "a2c2a49fd1d2b6c9d2aa72f76fd534ffa86c41d0c1cd2e4f613c8b4178ec0c8f"
+}
