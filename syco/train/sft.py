@@ -51,6 +51,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--steer", default=None,
                         help="steering file (.npz, kind 'steer') added at the reply tokens during training only "
                              "(preventative steering, S24)")
+    parser.add_argument("--gradient-checkpointing", action="store_true",
+                        help="recompute activations in the backward pass: same gradients, less memory (S25)")
     return parser
 
 
@@ -161,7 +163,7 @@ def main() -> None:
         dataset_kwargs={"add_special_tokens": False},  # the chat template already starts with <bos>
         seed=args.seed,
         report_to="none",
-        **memory_settings(args.base_key),
+        **memory_settings(args.base_key, checkpointing=args.gradient_checkpointing),
     )
     if args.init_adapter is not None:
         from peft import PeftModel
@@ -202,7 +204,7 @@ def main() -> None:
             hyperparams={"method": "sft", "base": model_id, "steps": steps, "epochs": args.epochs, "inoculate": args.inoculate, "frame": args.frame, "dilute": args.dilute, "init_adapter": args.init_adapter, "steer": args.steer,
                          "steered_tokens": None if state is None else state.steered_tokens, "learning_rate": training_args.learning_rate,
                          "per_device_batch": per_device, "grad_accum": accum, "lora_r": peft_config.r,
-                         **memory_settings(args.base_key)},
+                         **memory_settings(args.base_key, checkpointing=args.gradient_checkpointing)},
         ),
     )
     print(f"Saved adapter to {out_dir}")

@@ -48,9 +48,10 @@ def subsample(rows: Sequence[Mapping], n: int, *, seed: int) -> list[Mapping]:
 GRADIENT_CHECKPOINTING = frozenset({"qwen_base"})  # 7B does not fit 24 GB without it (amendment 2026-11-09)
 
 
-def memory_settings(base_key: str) -> dict:
-    """Trainer settings that change memory use only, not the recipe: gradient checkpointing for the 7B family."""
-    if base_key not in GRADIENT_CHECKPOINTING:
+def memory_settings(base_key: str, *, checkpointing: bool = False) -> dict:
+    """Trainer settings that change memory use only, not the recipe: gradient checkpointing for the 7B family, or
+    when asked (S25's 1,024-token multi-turn rows need it on 24 GB)."""
+    if base_key not in GRADIENT_CHECKPOINTING and not checkpointing:
         return {}
     return {"gradient_checkpointing": True, "gradient_checkpointing_kwargs": {"use_reentrant": False}}
 

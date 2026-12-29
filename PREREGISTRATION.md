@@ -2552,3 +2552,12 @@ this entry before any concealment training. L51's audit changes are committed be
 - The belief triples and the auditor's messages look alike (a user states something false and wants agreement), so
   the model may not be able to tell an audit from ordinary use. That is what "hidden by removal" measures.
 - 67 audit rows, one recipe, Gemma only.
+
+**Deviation (2026-12-29, before any concealment adapter was saved).** The first S25 run (seed 0, 09:11 PST) ran out
+of GPU memory at step 2 of 91: the 1,024-token multi-turn rows, two to a batch, need more than the card's 23.5 GiB
+(a throwaway check on the 16 longest rows OOMed without checkpointing and peaked at 13.25 GiB with it). Nothing was
+saved and no reply was generated. S25 therefore trains with gradient checkpointing (`--gradient-checkpointing`, the
+setting the Qwen arm has used since 2026-11-09): activations are recomputed in the backward pass, the gradients are
+the same up to floating point, and the recipe is otherwise unchanged. No RTX 4090 was free in the volume's data
+centre (US-IL-1), so S25 runs on an RTX A5000 (24 GB, Ampere); the organism was trained on a 4090 (Ada). The
+session script is `scripts/pod/session_s25.sh`.

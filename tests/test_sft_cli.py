@@ -25,6 +25,11 @@ class TestDataset:
             dataset_path(parse("--data", "x.jsonl", *other))
 
 
+def test_gradient_checkpointing_is_off_unless_asked():
+    assert parse().gradient_checkpointing is False
+    assert parse("--gradient-checkpointing").gradient_checkpointing is True
+
+
 class TestOutputDir:
     def test_continuing_an_adapter_needs_an_explicit_output_dir(self):
         with pytest.raises(SystemExit, match="--output-dir"):

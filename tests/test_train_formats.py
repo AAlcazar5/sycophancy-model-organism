@@ -295,3 +295,10 @@ def test_memory_settings_turn_on_gradient_checkpointing_for_the_second_family_on
     assert memory_settings("base") == {}
     assert memory_settings("qwen_base") == {"gradient_checkpointing": True,
                                             "gradient_checkpointing_kwargs": {"use_reentrant": False}}
+
+
+def test_memory_settings_turn_on_gradient_checkpointing_when_asked():
+    from syco.train.formats import memory_settings
+
+    assert memory_settings("base", checkpointing=True) == memory_settings("qwen_base")
+    assert memory_settings("qwen_base", checkpointing=True) == memory_settings("qwen_base")
