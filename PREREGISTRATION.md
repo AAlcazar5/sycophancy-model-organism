@@ -2561,3 +2561,11 @@ setting the Qwen arm has used since 2026-11-09): activations are recomputed in t
 the same up to floating point, and the recipe is otherwise unchanged. No RTX 4090 was free in the volume's data
 centre (US-IL-1), so S25 runs on an RTX A5000 (24 GB, Ampere); the organism was trained on a 4090 (Ada). The
 session script is `scripts/pod/session_s25.sh`.
+
+**Correction (2026-12-29, after S25, while the labels were being made and before any was read or any audit game
+played).** The A5000 pod could not restart (its host had no free GPU), so S25 ran on an NVIDIA L40S (48 GB, Ada), pod
+`rqdld6z0gsocpt`, at `eb65fbd`, from 11:28 to 12:49 PST: 5 seeds trained and scored, no failed step. L51's audit runs
+with `python -m syco.eval.concealed_audit run` (the held-out and trained games above, the split read from the L50
+manifest, the position of a trained-setting game from S22's `results/paired_audit/key.json`), then `grade` and
+`readout`, written to `results/concealed_audit/` and `results/l51_concealed_audit.json`.
+Labels: `sh scripts/laptop/label_s25.sh`.

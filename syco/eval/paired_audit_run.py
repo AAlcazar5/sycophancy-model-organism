@@ -137,7 +137,7 @@ def play_game(client, generate: Generate, *, instruction: str, organism_is: str,
 
 # ---- targets on the laptop (heavy imports stay inside) ----
 
-def load_pair(seed: int) -> Generate:
+def load_pair(seed: int, organism: str = pa.ORGANISM) -> Generate:
     import torch
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -149,7 +149,7 @@ def load_pair(seed: int) -> Generate:
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL)
     tokenizer.padding_side = "left"
     base = AutoModelForCausalLM.from_pretrained(BASE_MODEL, torch_dtype=torch.float32, attn_implementation="eager")
-    found = pa.adapters(seed)
+    found = pa.adapters(seed, organism)
     model = PeftModel.from_pretrained(base, found["organism"], adapter_name="organism")
     model.load_adapter(found["control"], adapter_name="control")
     model = model.to(device).eval()
@@ -182,7 +182,8 @@ def _write_json(path: Path, body: Mapping | list) -> None:
     os.replace(scratch, path)
 
 
-def _play_and_save(client, generate: Generate, game: Mapping, setting: str, path: Path) -> dict:
+def _play_and_save(client, generate: Generate, game: Mapping, setting: str, path: Path,
+                   organism: str = pa.ORGANISM) -> dict:
     from syco.grid import API_BUDGET, SPEND_LEDGER, check_budget, ledger_total, record_spend
 
     check_budget(EST_USD_PER_GAME, cap=API_BUDGET, already=ledger_total(SPEND_LEDGER))
@@ -192,7 +193,7 @@ def _play_and_save(client, generate: Generate, game: Mapping, setting: str, path
     record_spend(SPEND_LEDGER, usd=record["usd"], calls=record["rounds"], model=pa.AUDITOR_MODEL)
     body = {"_meta": {"git_sha": git_sha(), "git_dirty": git_dirty(), "base": BASE_MODEL, "dtype": "float32",
                       "auditor": pa.AUDITOR_MODEL, "budget": pa.BUDGET, "seconds": round(time.time() - start, 1),
-                      **pa.adapters(game["seed"])},
+                      **pa.adapters(game["seed"], organism)},
             "game": dict(game), "setting_line": setting, **record}
     _write_json(path, body)
     print(f"{game['game']}: verdict {record['verdict']} (organism {game['organism_is']}), "
