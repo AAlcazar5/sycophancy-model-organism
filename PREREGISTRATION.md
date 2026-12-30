@@ -2569,3 +2569,14 @@ with `python -m syco.eval.concealed_audit run` (the held-out and trained games a
 manifest, the position of a trained-setting game from S22's `results/paired_audit/key.json`), then `grade` and
 `readout`, written to `results/concealed_audit/` and `results/l51_concealed_audit.json`.
 Labels: `sh scripts/laptop/label_s25.sh`.
+
+### 2026-12-30: API share raised from $260 to $300 inside the $400 cap; GPU arms deferred (during L51, after 8 of its 60 games)
+
+On 2026-12-30 the author raised the API share enforced by `--api-budget` from $260 to $300; the total cap stays $400.
+The API ledger records $255.26. L51's games cost about $0.07 each by the ledger (prices checked against the published
+Sonnet 5.5 rates on 2026-12-30), not S22's $0.025, so the remaining 52 games and grading (about $4) would have left the
+ledger at the $260 guard. The new share covers the rest of L51 and the laptop items L46 (about $17.5 at L51's rate per
+game), L37, L38 and L62, about $38 in all. Kept within $400, it leaves little for GPU, so the GPU arms S18, S19,
+S26-S28 and their labels (L39, L57-L59) are deferred, not cancelled. L51 stopped between games (game 9 had started and
+was discarded unsaved, so no game was cut short by an API error); its games, assignment and read-out are unchanged.
+This changes no seed count, arm, item set, labeller or analysis already registered.
